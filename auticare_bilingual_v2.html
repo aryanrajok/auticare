@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>AutiCare India — Child Autism Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --sky: #5BB8F5;
+  --sky-light: #E8F6FF;
+  --sky-dark: #2A87CC;
+  --mint: #4ECBA0;
+  --mint-light: #E0F7F0;
+  --mint-dark: #2A8A6A;
+  --sun: #FFB940;
+  --sun-light: #FFF3DC;
+  --sun-dark: #CC8C00;
+  --coral: #FF7058;
+  --coral-light: #FFF0ED;
+  --lavender: #9B8FFF;
+  --lavender-light: #F0EEFF;
+  --peach: #FFD1A8;
+  --bg: #FAFCFF;
+  --bg2: #F0F4FA;
+  --text: #1E2D3D;
+  --text2: #6B7F96;
+  --border: rgba(91,184,245,0.2);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow: 0 4px 20px rgba(91,184,245,0.15);
+  --shadow-card: 0 8px 30px rgba(30,45,61,0.08);
+}
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #E8F6FF 0%, #F0EEFF 50%, #E0F7F0 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.app-shell {
+  width: 100%;
+  max-width: 500px;
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 60px rgba(91,184,245,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative cloud/star elements */
+.app-shell::before {
+  content: '';
+  position: fixed;
+  top: -40px;
+  right: -40px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(155,143,255,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* HEADER */
+.app-header {
+  background: linear-gradient(135deg, var(--sky-dark) 0%, var(--sky) 60%, #74CBFF 100%);
+  color: #fff;
+  padding: 14px 20px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.app-header::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 0; right: 0;
+  height: 40px;
+  background: var(--bg);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.app-logo { display: flex; align-items: center; gap: 10px; }
+.logo-icon {
+  width: 42px; height: 42px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255,255,255,0.3);
+}
+.logo-text { font-family: 'Baloo 2', cursive; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+.logo-sub { font-size: 11px; opacity: 0.85; margin-top: 1px; font-weight: 600; }
+
+.lang-toggle {
+  display: flex;
+  background: rgba(255,255,255,0.2);
+  border-radius: 99px;
+  padding: 4px;
+  gap: 2px;
+  backdrop-filter: blur(10px);
+}
+.lang-btn {
+  padding: 5px 14px;
+  border-radius: 99px;
+  border: none;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  background: none;
+  color: rgba(255,255,255,0.75);
+  transition: all 0.2s;
+  font-family: 'Nunito', sans-serif;
+}
+.lang-btn.active { background: #fff; color: var(--sky-dark); }
+
+/* TAB BAR */
+.tab-bar {
+  background: var(--bg);
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0 4px;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex: 1;
+  flex-shrink: 0;
+  padding: 12px 10px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text2);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'Nunito', sans-serif;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.tab-btn .tab-icon { font-size: 18px; }
+.tab-btn.active { color: var(--sky-dark); border-bottom-color: var(--sky); }
+
+/* SCREENS */
+.screen { display: none; flex: 1; flex-direction: column; }
+.screen.active { display: flex; }
+
+/* START SCREEN */
+.start-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 24px 40px;
+  text-align: center;
+}
+.start-hero {
+  width: 140px; height: 140px;
+  background: linear-gradient(135deg, var(--sky-light), var(--lavender-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  position: relative;
+}
+.start-hero::after {
+  content: '⭐';
+  position: absolute;
+  top: 0; right: 0;
+  font-size: 28px;
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-8px) rotate(10deg); }
+}
+.start-title { font-family: 'Baloo 2', cursive; font-size: 24px; font-weight: 800; color: var(--text); margin-bottom: 10px; line-height: 1.3; }
+.start-sub { font-size: 14px; color: var(--text2); line-height: 1.75; margin-bottom: 28px; }
+.start-stats { display: flex; gap: 12px; margin-bottom: 32px; width: 100%; }
+.stat-pill {
+  flex: 1;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 14px 8px;
+  font-size: 12px;
+  color: var(--text2);
+  font-weight: 700;
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+.stat-pill strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--sky-dark);
+  font-family: 'Baloo 2', cursive;
+}
+.btn-start {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--sky-dark), var(--sky));
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  box-shadow: 0 6px 24px rgba(42,135,204,0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-start:active { transform: scale(0.97); }
+
+/* PROGRESS */
+.progress-wrap {
+  padding: 12px 20px 10px;
+  background: var(--bg);
+  border-bottom: 2px solid var(--border);
+  position: sticky;
+  top: 58px;
+  z-index: 9;
+}
+.progress-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text2); margin-bottom: 8px; font-weight: 700; }
+.domain-tag {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: var(--sky-light);
+  color: var(--sky-dark);
+  letter-spacing: 0.3px;
+}
+.progress-track { height: 8px; background: var(--bg2); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--sky), var(--mint)); border-radius: 99px; transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.progress-stars { display: flex; gap: 4px; margin-top: 6px; }
+.progress-star { font-size: 14px; transition: all 0.3s; filter: grayscale(1); opacity: 0.3; }
+.progress-star.lit { filter: none; opacity: 1; }
+
+/* QUESTION CARD */
+.q-card-wrap { padding: 16px 16px 0; }
+.q-card {
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 2px solid var(--border);
+  animation: cardIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.q-visual {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.q-visual-bg { position: absolute; inset: 0; }
+.q-visual-content { position: relative; z-index: 1; }
+.q-body { padding: 16px 18px 18px; }
+.q-num { font-size: 11px; color: var(--text2); margin-bottom: 6px; font-weight: 700; }
+.q-text { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.55; font-family: 'Baloo 2', cursive; }
+
+/* AGE SELECTOR */
+.age-grid { padding: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.age-btn {
+  padding: 12px 8px;
+  border: 2.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Nunito', sans-serif;
+  transition: all 0.2s;
+}
+.age-btn:hover { border-color: var(--sky); background: var(--sky-light); }
+.age-btn.selected { border-color: var(--sky-dark); background: var(--sky-light); box-shadow: 0 0 0 3px rgba(91,184,245,0.2); }
+.age-btn .age-icon { font-size: 36px; line-height: 1; }
+.age-btn .age-label { font-size: 13px; font-weight: 800; color: var(--text); }
+.age-btn .age-sub { font-size: 10px; color: var(--text2); font-weight: 600; }
+.age-btn.selected .age-label, .age-btn.selected .age-sub { color: var(--sky-dark); }
+
+/* OPTIONS */
+.options-wrap { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.opt-btn {
+  padding: 13px 16px;
+  border: 2.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Nunito', sans-serif;
+  transition: all 0.2s;
+  line-height: 1.4;
+}
+.opt-btn:hover { border-color: var(--sky); background: var(--sky-light); }
+.opt-btn.selected {
+  background: var(--sky-light);
+  border-color: var(--sky-dark);
+  color: var(--sky-dark);
+  box-shadow: 0 0 0 3px rgba(91,184,245,0.2);
+}
+.opt-radio {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid var(--border);
+  flex-shrink: 0;
+  background: var(--bg);
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.opt-btn.selected .opt-radio { background: var(--sky-dark); border-color: var(--sky-dark); }
+.opt-btn.selected .opt-radio::after { content: '✓'; color: white; font-size: 12px; font-weight: 900; }
+
+/* NAV BUTTONS */
+.nav-btns {
+  padding: 12px 16px;
+  display: flex;
+  gap: 10px;
+  border-top: 2px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  bottom: 0;
+  z-index: 8;
+}
+.btn-back {
+  flex: 1;
+  padding: 13px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: none;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--text2);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+.btn-back:hover { background: var(--bg2); }
+.btn-next {
+  flex: 2;
+  padding: 13px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--sky-dark), var(--sky));
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  box-shadow: 0 4px 16px rgba(42,135,204,0.35);
+  transition: all 0.15s;
+}
+.btn-next:hover { transform: translateY(-1px); }
+.btn-next:disabled { background: #C5D5E8; color: #92A5B8; box-shadow: none; }
+
+/* RESULT SCREEN */
+.result-header {
+  background: linear-gradient(135deg, var(--mint-dark) 0%, var(--mint) 60%, #6DDFC0 100%);
+  color: #fff;
+  padding: 28px 20px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.result-header::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 0; right: 0;
+  height: 40px;
+  background: var(--bg);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.result-confetti { font-size: 32px; margin-bottom: 8px; }
+.result-level-badge {
+  display: inline-block;
+  padding: 5px 18px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  backdrop-filter: blur(6px);
+}
+.result-level-name { font-family: 'Baloo 2', cursive; font-size: 26px; font-weight: 800; margin-bottom: 5px; }
+.result-level-sub { font-size: 13px; opacity: 0.85; font-weight: 600; }
+
+/* SECTION CARDS */
+.section-card {
+  margin: 16px 16px 0;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+  border: 2px solid var(--border);
+}
+.section-title {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title .s-icon { font-size: 18px; }
+
+.plan-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1.5px solid var(--bg2);
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 600;
+}
+.plan-row:last-child { border-bottom: none; }
+.plan-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); flex-shrink: 0; }
+
+/* DOMAIN BARS */
+.domain-item { margin-bottom: 14px; }
+.domain-item:last-child { margin-bottom: 0; }
+.domain-meta { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: var(--text); }
+.domain-score { color: var(--text2); }
+.domain-bar { height: 10px; background: var(--bg2); border-radius: 99px; overflow: hidden; }
+.domain-fill { height: 100%; border-radius: 99px; transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* WEEK CHIPS */
+.week-chips { display: flex; gap: 6px; }
+.day-chip {
+  flex: 1;
+  padding: 10px 4px;
+  background: var(--bg2);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text2);
+  font-weight: 700;
+}
+.day-chip.active { background: var(--mint-light); color: var(--mint-dark); }
+.day-chip .dc-name { display: block; margin-bottom: 3px; font-weight: 900; }
+
+/* EXERCISE CARDS */
+.exercise-list { display: flex; flex-direction: column; gap: 10px; }
+.exercise-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  background: var(--bg2);
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  transition: border-color 0.2s;
+}
+.exercise-item:hover { border-color: var(--sky); }
+.ex-icon { font-size: 28px; flex-shrink: 0; }
+.ex-name { font-size: 13px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+.ex-desc { font-size: 12px; color: var(--text2); line-height: 1.5; font-weight: 600; }
+.ex-tag { display: inline-block; margin-top: 5px; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--sky-light); color: var(--sky-dark); }
+
+/* FOOD CARDS */
+.food-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.food-card {
+  background: var(--bg2);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  border: 1.5px solid transparent;
+  transition: border-color 0.2s;
+}
+.food-card:hover { border-color: var(--sun); }
+.food-emoji { font-size: 30px; margin-bottom: 6px; }
+.food-name { font-size: 13px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+.food-desc { font-size: 11px; color: var(--text2); line-height: 1.5; font-weight: 600; }
+.food-tag { display: inline-block; margin-top: 5px; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--sun-light); color: var(--sun-dark); }
+.food-avoid { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.food-avoid-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--coral-light); border-radius: var(--radius-sm); font-size: 13px; font-weight: 700; color: var(--coral); }
+.food-ref { font-size: 11px; color: var(--text2); font-style: italic; margin-top: 10px; padding: 10px 12px; background: var(--bg2); border-radius: 10px; font-weight: 600; line-height: 1.5; }
+
+/* RESULT EMPTY */
+.result-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 24px;
+  text-align: center;
+  color: var(--text2);
+  font-size: 14px;
+  gap: 16px;
+  line-height: 1.7;
+  font-weight: 600;
+}
+.empty-icon { font-size: 64px; }
+
+/* PRICING */
+.pricing-hero {
+  background: linear-gradient(135deg, var(--lavender) 0%, #B8AFFF 100%);
+  color: #fff;
+  padding: 28px 20px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.pricing-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 0; right: 0;
+  height: 40px;
+  background: var(--bg);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.pricing-hero h2 { font-family: 'Baloo 2', cursive; font-size: 20px; font-weight: 800; margin-bottom: 5px; }
+.pricing-hero p { font-size: 13px; opacity: 0.85; font-weight: 600; }
+.clinic-compare {
+  margin: 14px 16px 0;
+  padding: 12px 16px;
+  background: var(--coral-light);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--coral);
+  text-align: center;
+  font-weight: 800;
+  border: 2px solid rgba(255,112,88,0.2);
+}
+.pricing-cards { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.price-card {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.price-card.featured { border-color: var(--sky-dark); box-shadow: 0 8px 32px rgba(42,135,204,0.2); }
+.price-card-header { padding: 16px 18px 12px; }
+.price-card-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 12px;
+  border-radius: 99px;
+  margin-bottom: 8px;
+}
+.badge-free { background: var(--sun-light); color: var(--sun-dark); }
+.badge-popular { background: var(--sky-light); color: var(--sky-dark); }
+.badge-best { background: var(--mint-light); color: var(--mint-dark); }
+.price-name { font-family: 'Baloo 2', cursive; font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+.price-desc { font-size: 12px; color: var(--text2); font-weight: 600; }
+.price-amount { font-family: 'Baloo 2', cursive; font-size: 32px; font-weight: 800; color: var(--text); }
+.price-period { font-size: 13px; color: var(--text2); font-weight: 600; }
+.price-features { padding: 0 18px 16px; display: flex; flex-direction: column; gap: 8px; }
+.price-feat { font-size: 13px; color: var(--text2); display: flex; align-items: flex-start; gap: 8px; font-weight: 600; }
+.feat-check { color: var(--mint-dark); font-weight: 900; font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.price-cta {
+  margin: 0 16px 16px;
+  padding: 13px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+  width: calc(100% - 32px);
+  font-family: 'Nunito', sans-serif;
+  transition: all 0.15s;
+}
+.cta-sky { background: linear-gradient(135deg, var(--sky-dark), var(--sky)); color: #fff; box-shadow: 0 4px 16px rgba(42,135,204,0.3); }
+.cta-outline { background: none; border: 2px solid var(--border); color: var(--text); }
+
+/* ARCHITECTURE */
+.arch-wrap { padding: 16px; }
+.arch-layer { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 6px; animation: fadeUp 0.4s both; }
+.arch-layer:nth-child(2) { animation-delay: 0.05s; }
+.arch-layer:nth-child(3) { animation-delay: 0.1s; }
+.arch-layer:nth-child(4) { animation-delay: 0.15s; }
+.arch-layer:nth-child(5) { animation-delay: 0.2s; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.arch-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sky-light), var(--mint-light));
+  color: var(--sky-dark);
+  font-size: 13px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  border: 2px solid var(--border);
+}
+.arch-layer-name { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 3px; font-family: 'Baloo 2', cursive; }
+.arch-layer-desc { font-size: 12px; color: var(--text2); line-height: 1.65; font-weight: 600; }
+.arch-connector { width: 1px; height: 12px; background: var(--border); margin: 0 0 6px 15px; }
+
+/* SCROLLABLE RESULT CONTENT */
+#resultContent { display: flex; flex-direction: column; padding-bottom: 30px; }
+.btn-view-plans {
+  margin: 16px 16px 0;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+  width: calc(100% - 32px);
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, var(--mint-dark), var(--mint));
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(42,138,106,0.35);
+  transition: all 0.15s;
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- HEADER -->
+  <div class="app-header">
+    <div class="app-logo">
+      <div class="logo-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <circle cx="11" cy="8" r="5" fill="white" opacity="0.95"/>
+          <path d="M3 21c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text">AutiCare</div>
+        <div class="logo-sub" id="headerSub">Home therapy · India</div>
+      </div>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')" id="btnEN">EN</button>
+      <button class="lang-btn" onclick="setLang('hi')" id="btnHI">हिं</button>
+    </div>
+  </div>
+
+  <!-- TAB BAR -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('assess')" id="tab0">
+      <span class="tab-icon">📋</span><span id="tab0lbl"></span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('result')" id="tab1">
+      <span class="tab-icon">🧠</span><span id="tab1lbl"></span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('pricing')" id="tab2">
+      <span class="tab-icon">💎</span><span id="tab2lbl"></span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('arch')" id="tab3">
+      <span class="tab-icon">⚙️</span><span id="tab3lbl"></span>
+    </button>
+  </div>
+
+  <!-- ========== ASSESSMENT SCREEN ========== -->
+  <div class="screen active" id="screen-assess">
+    <!-- START VIEW -->
+    <div id="startView" class="start-screen">
+      <div class="start-hero">
+        <svg width="90" height="90" viewBox="0 0 90 90">
+          <circle cx="45" cy="45" r="42" fill="url(#hg)"/>
+          <defs>
+            <radialGradient id="hg" cx="50%" cy="50%">
+              <stop offset="0%" stop-color="#E8F6FF"/>
+              <stop offset="100%" stop-color="#C8E8FF"/>
+            </radialGradient>
+          </defs>
+          <!-- Child face -->
+          <circle cx="45" cy="38" r="18" fill="#FFCFA8"/>
+          <circle cx="39" cy="35" r="3.5" fill="#3A2A1A"/>
+          <circle cx="51" cy="35" r="3.5" fill="#3A2A1A"/>
+          <circle cx="40" cy="34" r="1.2" fill="white"/>
+          <circle cx="52" cy="34" r="1.2" fill="white"/>
+          <path d="M38 43 Q45 50 52 43" stroke="#E87040" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Hair -->
+          <path d="M28 32 Q29 18 45 17 Q61 18 62 32 Q58 22 45 21 Q32 22 28 32 Z" fill="#4A2C0A"/>
+          <!-- Body -->
+          <path d="M28 65 Q28 55 45 55 Q62 55 62 65 L62 80 Q45 85 28 80 Z" fill="#5BB8F5" opacity="0.8"/>
+          <!-- Stars -->
+          <text x="12" y="26" font-size="12">⭐</text>
+          <text x="68" y="30" font-size="10">✨</text>
+          <text x="70" y="62" font-size="10">💛</text>
+        </svg>
+      </div>
+      <div class="start-title" id="startTitle">Child Autism Assessment</div>
+      <div class="start-sub" id="startSub">Answer 21 questions about your child's behavior. Our AI analyzes across 7 clinical domains based on DSM-5 criteria.</div>
+      <div class="start-stats">
+        <div class="stat-pill"><strong id="statQ">21</strong><span id="statQlbl">Questions</span></div>
+        <div class="stat-pill"><strong id="statD">7</strong><span id="statDlbl">Domains</span></div>
+        <div class="stat-pill"><strong id="statM">8</strong><span id="statMlbl">Minutes</span></div>
+      </div>
+      <button class="btn-start" id="btnStart" onclick="startAssessment()">Start Assessment →</button>
+    </div>
+
+    <!-- QUESTION VIEW -->
+    <div id="questionView" style="display:none; flex-direction:column; flex:1;">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="qCounter">Question 1 of 21</span>
+          <span class="domain-tag" id="domainTag">Age Info</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width:5%"></div>
+        </div>
+        <div class="progress-stars" id="progressStars"></div>
+      </div>
+
+      <div id="qCardWrap" class="q-card-wrap"></div>
+      <div id="optionsWrap" class="options-wrap" style="margin-top:12px"></div>
+
+      <div style="flex:1"></div>
+      <div class="nav-btns">
+        <button class="btn-back" id="btnBack" onclick="prevQ()">← Back</button>
+        <button class="btn-next" id="btnNext" onclick="nextQ()" disabled>Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== RESULT SCREEN ========== -->
+  <div class="screen" id="screen-result" style="overflow-y:auto">
+    <div id="resultEmpty" class="result-empty">
+      <div class="empty-icon">🌟</div>
+      <div id="resultEmptyText">Complete the assessment first to see your child's personalized AI therapy plan here.</div>
+      <button class="btn-start" style="max-width:280px" onclick="switchTab('assess')" id="btnGoAssess">Go to Assessment →</button>
+    </div>
+    <div id="resultContent" style="display:none"></div>
+  </div>
+
+  <!-- ========== PRICING SCREEN ========== -->
+  <div class="screen" id="screen-pricing" style="overflow-y:auto">
+    <div class="pricing-hero">
+      <h2 id="pricingTitle">Affordable for every Indian family</h2>
+      <p id="pricingSubtitle">Clinical-grade autism therapy starting at ₹0</p>
+    </div>
+    <div class="clinic-compare" id="clinicCompare"></div>
+    <div class="pricing-cards">
+      <!-- Plan 1 -->
+      <div class="price-card">
+        <div class="price-card-header">
+          <div class="price-card-badge badge-free" id="badge1"></div>
+          <div class="price-name" id="plan1Name"></div>
+          <div class="price-desc" id="plan1Desc"></div>
+          <div style="margin-top:10px"><span class="price-amount">₹0</span> <span class="price-period" id="plan1Period"></span></div>
+        </div>
+        <div class="price-features" id="plan1Features"></div>
+        <button class="price-cta cta-outline" id="plan1Cta"></button>
+      </div>
+      <!-- Plan 2 -->
+      <div class="price-card featured">
+        <div class="price-card-header">
+          <div class="price-card-badge badge-popular" id="badge2"></div>
+          <div class="price-name" id="plan2Name"></div>
+          <div class="price-desc" id="plan2Desc"></div>
+          <div style="margin-top:10px"><span class="price-amount">₹499</span> <span class="price-period" id="plan2Period"></span></div>
+        </div>
+        <div class="price-features" id="plan2Features"></div>
+        <button class="price-cta cta-sky" id="plan2Cta"></button>
+      </div>
+      <!-- Plan 3 -->
+      <div class="price-card">
+        <div class="price-card-header">
+          <div class="price-card-badge badge-best" id="badge3"></div>
+          <div class="price-name" id="plan3Name"></div>
+          <div class="price-desc" id="plan3Desc"></div>
+          <div style="margin-top:10px"><span class="price-amount">₹299</span> <span class="price-period" id="plan3Period"></span></div>
+        </div>
+        <div class="price-features" id="plan3Features"></div>
+        <button class="price-cta cta-outline" id="plan3Cta"></button>
+      </div>
+    </div>
+    <div style="height:20px"></div>
+  </div>
+
+  <!-- ========== ARCHITECTURE SCREEN ========== -->
+  <div class="screen" id="screen-arch" style="overflow-y:auto">
+    <div class="arch-wrap" id="archWrap"></div>
+  </div>
+</div>
+
+<script>
+let lang = 'en';
+let currentQ = 0;
+// 21 answers: Q0 = age group, Q1-Q20 = behavioral
+let answers = new Array(21).fill(null);
+let domainScores = new Array(7).fill(0);
+let assessmentDone = false;
+
+const STRINGS = {
+  en: {
+    headerSub: "Home therapy · India",
+    tabs: ["Assessment","AI Results","Pricing","Architecture"],
+    startTitle: "Child Autism\nAssessment",
+    startSub: "Answer 21 questions about your child's behavior. Our AI analyzes across 7 clinical domains based on DSM-5 criteria and creates a personalized therapy plan.",
+    statQlbl: "Questions", statDlbl: "Domains", statMlbl: "Minutes",
+    btnStart: "Start Assessment →",
+    btnBack: "← Back", btnNext: "Next →", btnSeeResults: "See My Results →",
+    qOf: "Question {a} of 21",
+    resultEmptyText: "Complete the 21-question assessment first to see your child's personalized AI therapy plan here.",
+    btnGoAssess: "Go to Assessment →",
+    pricingTitle: "Affordable for every Indian family",
+    pricingSubtitle: "Clinical-grade autism therapy starting at ₹0",
+    clinicCompare: "🏥 Clinics charge ₹12,000–₹18,000/month · AutiCare starts at ₹499",
+    badge1:"7-day free trial", plan1Name:"Starter", plan1Desc:"Full access, no card needed", plan1Period:"for 7 days",
+    plan1Features:["Full 21-question assessment","AI severity analysis","3-day exercise preview","Basic progress tracking"],
+    plan1Cta:"Start Free Trial",
+    badge2:"⭐ Most popular", plan2Name:"Monthly Plan", plan2Desc:"Full therapy, cancel anytime", plan2Period:"/ month",
+    plan2Features:["Everything in Starter","50+ 3D animated exercises","Weekly adaptive plans","Sensory activity scheduler","Parent progress dashboard","4-week re-assessment"],
+    plan2Cta:"Get Monthly Plan",
+    badge3:"Best value · save 40%", plan3Name:"Yearly Plan", plan3Desc:"12 months, billed once", plan3Period:"/ month · ₹3,588/year",
+    plan3Features:["Everything in Monthly","Priority support","1 therapist consult/quarter","Hindi, Punjabi, Tamil support"],
+    plan3Cta:"Get Yearly Plan",
+    archTitle:"App Architecture — 9 Layers",
+    archLayers:[
+      {name:"Onboarding + Assessment", desc:"21-question intake across 7 clinical domains (DSM-5 + ADOS-2). Captures age, severity indicators, sensory profile, motor ability."},
+      {name:"AI Scoring Engine", desc:"Weighted domain scoring. Social communication = 2x weight. Output: Level 1/2/3 + sensory type + motor tier."},
+      {name:"Therapy Plan Generator", desc:"Maps score to exercise library. Builds 7-day plan: sessions/week, duration, categories (vestibular, proprioceptive, tactile, motor)."},
+      {name:"Trial Gate + Paywall", desc:"7-day full access. Day 6 soft prompt. Day 8 hard gate. 3 plans: Free / ₹499 monthly / ₹299/month yearly."},
+      {name:"Home Dashboard", desc:"Daily routine view, streak counter, today's exercises, sensory kit, parent mood log."},
+      {name:"3D Exercise Player", desc:"Spline/Sketchfab 3D model player. Visual-only instructions, timer, difficulty level — no reliance on verbal instruction."},
+      {name:"Parent Log + Notes", desc:"Post-session mood check, behavior notes, skipped exercise tracking. Feeds adaptive plan adjustment."},
+      {name:"Progress Tracker", desc:"Domain score trends, completion rate, streak, behavior improvement markers. Shareable doctor report."},
+      {name:"4-Week Re-Assessment", desc:"10-question re-test every 4 weeks. AI detects improvements, upgrades difficulty, regenerates plan."}
+    ],
+    resultComplete:"Assessment Complete ✓",
+    planTitle:"Recommended Therapy Plan",
+    sessionsLabel:"Sessions per week:", durationLabel:"Duration per session:", sensoryLabel:"Sensory profile:", motorLabel:"Motor status:", reassessLabel:"Re-assessment in:",
+    week1Title:"Week 1 Schedule",
+    domainScoresTitle:"Domain Scores",
+    exercisesTitle:"Recommended Exercises",
+    foodTitle:"Nutrition Recommendations",
+    foodAvoidTitle:"Foods to Limit",
+    foodRefLabel:"📚 References: Nature Autism Research (2023); Jefferson Manual of Autism Nutrition (Frye & Rossignol); AMA Clinical Guidelines",
+    btnViewPlans:"View Plans & Start Free Trial →",
+    sensoryHyper:"Hypersensitive", sensoryHypo:"Hyposensitive",
+    motorNeeds:"Needs motor support", motorOk:"Motor within range",
+    level1:{name:"Level 1 — Mild",sub:"Requires some support"},
+    level2:{name:"Level 2 — Moderate",sub:"Requires substantial support"},
+    level3:{name:"Level 3 — Severe",sub:"Requires very substantial support"},
+    days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+    domainNames:["Social Communication","Repetitive Behavior","Sensory Processing","Motor Skills","Emotional Regulation","Sleep","Daily Living"],
+    ageDomainLabel: "Child's Age",
+    ageQuestion: "What is your child's age group?",
+    ageOpts:[
+      {emoji:"🍼", label:"1–2 years", sub:"Toddler"},
+      {emoji:"🧸", label:"3–5 years", sub:"Preschool"},
+      {emoji:"🎒", label:"6–9 years", sub:"Early school"},
+      {emoji:"📚", label:"10–14 years", sub:"Preteen"}
+    ],
+  },
+  hi: {
+    headerSub: "घर पर थेरेपी · भारत",
+    tabs: ["जाँच","AI परिणाम","मूल्य","आर्किटेक्चर"],
+    startTitle: "बच्चे की ऑटिज़्म जाँच",
+    startSub: "अपने बच्चे के व्यवहार के बारे में 21 सवालों के जवाब दें। हमारा AI DSM-5 मानकों पर आधारित 7 नैदानिक क्षेत्रों में विश्लेषण करके व्यक्तिगत थेरेपी प्लान बनाता है।",
+    statQlbl: "सवाल", statDlbl: "क्षेत्र", statMlbl: "मिनट",
+    btnStart: "जाँच शुरू करें →",
+    btnBack: "← वापस", btnNext: "आगे →", btnSeeResults: "परिणाम देखें →",
+    qOf: "सवाल {a} / 21",
+    resultEmptyText: "अपने बच्चे का व्यक्तिगत AI थेरेपी प्लान देखने के लिए पहले 21 सवालों की जाँच पूरी करें।",
+    btnGoAssess: "जाँच पर जाएं →",
+    pricingTitle: "हर भारतीय परिवार के लिए किफायती",
+    pricingSubtitle: "₹0 से शुरू होने वाली क्लिनिकल ऑटिज़्म थेरेपी",
+    clinicCompare: "🏥 क्लिनिक में ₹12,000–₹18,000/महीना · AutiCare ₹499 से शुरू",
+    badge1:"7 दिन मुफ्त", plan1Name:"स्टार्टर", plan1Desc:"पूरी सुविधा, कोई कार्ड नहीं", plan1Period:"7 दिनों के लिए",
+    plan1Features:["पूरी 21 सवालों की जाँच","AI गंभीरता विश्लेषण","3 दिन के व्यायाम की झलक","बुनियादी प्रगति ट्रैकिंग"],
+    plan1Cta:"मुफ्त ट्रायल शुरू करें",
+    badge2:"⭐ सबसे लोकप्रिय", plan2Name:"मासिक प्लान", plan2Desc:"पूरी थेरेपी, कभी भी रद्द करें", plan2Period:"/ महीना",
+    plan2Features:["स्टार्टर की सब सुविधाएं","50+ 3D एनिमेटेड व्यायाम","साप्ताहिक अनुकूली योजनाएं","संवेदी गतिविधि शेड्यूलर","माता-पिता की प्रगति डैशबोर्ड","4 हफ्ते की पुनः जाँच"],
+    plan2Cta:"मासिक प्लान लें",
+    badge3:"सबसे किफायती · 40% बचत", plan3Name:"वार्षिक प्लान", plan3Desc:"12 महीने, एक बार भुगतान", plan3Period:"/ महीना · ₹3,588/वर्ष",
+    plan3Features:["मासिक की सब सुविधाएं","प्राथमिकता सहायता","हर तिमाही 1 थेरेपिस्ट परामर्श","हिंदी, पंजाबी, तमिल भाषा सहायता"],
+    plan3Cta:"वार्षिक प्लान लें",
+    archTitle:"ऐप आर्किटेक्चर — 9 परतें",
+    archLayers:[
+      {name:"ऑनबोर्डिंग + जाँच", desc:"7 नैदानिक क्षेत्रों में 21 सवाल (DSM-5 + ADOS-2)। उम्र, गंभीरता, संवेदी प्रोफाइल, मोटर क्षमता।"},
+      {name:"AI स्कोरिंग इंजन", desc:"भारित क्षेत्र स्कोरिंग। सामाजिक संचार = 2x वज़न। आउटपुट: स्तर 1/2/3 + संवेदी प्रकार + मोटर स्तर।"},
+      {name:"थेरेपी प्लान जेनरेटर", desc:"स्कोर को व्यायाम लाइब्रेरी से जोड़ता है। 7-दिन की योजना बनाता है: सत्र/सप्ताह, अवधि, श्रेणियां।"},
+      {name:"ट्रायल गेट + पेवॉल", desc:"7 दिन पूरी सुविधा। दिन 6 पर सॉफ्ट प्रॉम्प्ट। दिन 8 पर हार्ड गेट।"},
+      {name:"होम डैशबोर्ड", desc:"दैनिक दिनचर्या, स्ट्रीक काउंटर, आज के व्यायाम, संवेदी किट।"},
+      {name:"3D व्यायाम प्लेयर", desc:"Spline/Sketchfab 3D मॉडल प्लेयर। केवल दृश्य निर्देश, टाइमर।"},
+      {name:"माता-पिता लॉग + नोट्स", desc:"सत्र के बाद मूड जाँच, व्यवहार नोट्स, छूटे व्यायाम ट्रैकिंग।"},
+      {name:"प्रगति ट्रैकर", desc:"क्षेत्र स्कोर रुझान, पूर्णता दर, स्ट्रीक, डॉक्टर रिपोर्ट।"},
+      {name:"4-हफ्ते की पुनः जाँच", desc:"हर 4 हफ्ते 10 सवालों की जाँच। AI सुधार देखता है, नया प्लान बनाता है।"}
+    ],
+    resultComplete:"जाँच पूरी ✓",
+    planTitle:"अनुशंसित थेरेपी प्लान",
+    sessionsLabel:"सत्र प्रति सप्ताह:", durationLabel:"प्रति सत्र अवधि:", sensoryLabel:"संवेदी प्रोफाइल:", motorLabel:"मोटर स्थिति:", reassessLabel:"पुनः जाँच:",
+    week1Title:"पहले सप्ताह का शेड्यूल",
+    domainScoresTitle:"क्षेत्र स्कोर",
+    exercisesTitle:"अनुशंसित व्यायाम",
+    foodTitle:"पोषण सिफारिशें",
+    foodAvoidTitle:"कम खाने वाले खाद्य पदार्थ",
+    foodRefLabel:"📚 संदर्भ: Nature Autism Research (2023); Jefferson Manual of Autism Nutrition (Frye & Rossignol); AMA दिशा-निर्देश",
+    btnViewPlans:"प्लान देखें और मुफ्त ट्रायल शुरू करें →",
+    sensoryHyper:"अतिसंवेदनशील", sensoryHypo:"कमसंवेदनशील",
+    motorNeeds:"मोटर सहायता जरूरी", motorOk:"मोटर सामान्य",
+    level1:{name:"स्तर 1 — हल्का",sub:"कुछ सहायता जरूरी"},
+    level2:{name:"स्तर 2 — मध्यम",sub:"पर्याप्त सहायता जरूरी"},
+    level3:{name:"स्तर 3 — गंभीर",sub:"बहुत अधिक सहायता जरूरी"},
+    days:["सोम","मंगल","बुध","गुरु","शुक्र","शनि","रवि"],
+    domainNames:["सामाजिक संचार","दोहराव व्यवहार","संवेदी प्रक्रिया","मोटर कौशल","भावनात्मक नियंत्रण","नींद","दैनिक जीवन"],
+    ageDomainLabel: "बच्चे की उम्र",
+    ageQuestion: "आपके बच्चे की उम्र क्या है?",
+    ageOpts:[
+      {emoji:"🍼", label:"1–2 साल", sub:"शिशु"},
+      {emoji:"🧸", label:"3–5 साल", sub:"प्रीस्कूल"},
+      {emoji:"🎒", label:"6–9 साल", sub:"प्राथमिक"},
+      {emoji:"📚", label:"10–14 साल", sub:"किशोर"}
+    ],
+  }
+};
+
+// 20 behavioral questions (indices 1-20, index 0 is age)
+const QUESTIONS = {
+  en: [
+    {domain:"Social Communication",di:0,visual:"eyecontact",text:"How often does your child make eye contact during conversation or play?",opts:["Frequently and naturally","Sometimes, but briefly","Rarely makes eye contact","Almost never"]},
+    {domain:"Social Communication",di:0,visual:"name",text:"When you call your child's name, how do they respond?",opts:["Responds immediately","Responds after a few calls","Rarely responds","Does not respond to name"]},
+    {domain:"Social Communication",di:0,visual:"smile",text:"Does your child share smiles or joyful expressions with others?",opts:["Yes, regularly","Sometimes","Rarely","Almost never"]},
+    {domain:"Social Communication",di:0,visual:"gesture",text:"Does your child point to show interest or gesture to communicate?",opts:["Yes, frequently uses gestures","Occasionally","Rarely","Does not point or gesture"]},
+    {domain:"Social Communication",di:0,visual:"play",text:"Does your child engage in imaginative or pretend play (e.g., playing house)?",opts:["Yes, creative pretend play","Basic imitation play only","Mostly repetitive solo play","No pretend play at all"]},
+    {domain:"Social Communication",di:0,visual:"theory",text:"Does your child understand that others can have different thoughts or feelings?",opts:["Yes, shows empathy and awareness","Partially understands","Struggles to understand","No awareness of others' feelings"]},
+    {domain:"Social Communication",di:0,visual:"social",text:"How does your child behave in group situations like a playground or classroom?",opts:["Comfortable and participates","Participates with some support","Prefers to observe, avoids joining","Highly distressed in groups"]},
+    {domain:"Repetitive Behavior",di:1,visual:"repeat",text:"Does your child do repetitive movements like hand flapping, rocking, or spinning?",opts:["Rarely or never","Occasionally under stress","Frequently throughout the day","Almost constantly"]},
+    {domain:"Repetitive Behavior",di:1,visual:"routine",text:"How does your child react to changes in daily routine or environment?",opts:["Adapts easily","Mild distress, settles quickly","Significant distress, takes long","Extreme distress or meltdown"]},
+    {domain:"Repetitive Behavior",di:1,visual:"interest",text:"Does your child have intense narrow interests (e.g., only one topic or toy)?",opts:["No unusual narrowing","Mild — still shows other interests","Moderate — mostly one area","Extreme — only one topic ever"]},
+    {domain:"Sensory Processing",di:2,visual:"touch",text:"How does your child respond to touch, clothing textures, hugs, or physical contact?",opts:["No unusual sensitivity","Mildly sensitive to some textures","Avoids touch, dislikes textures","Extreme distress from any touch"]},
+    {domain:"Sensory Processing",di:2,visual:"sound",text:"How does your child react to loud or unexpected sounds (crowds, traffic, blenders)?",opts:["No significant reaction","Startles but recovers quickly","Covers ears, gets very upset","Extreme distress, tries to escape"]},
+    {domain:"Sensory Processing",di:2,visual:"movement",text:"Does your child seek excessive movement (spinning, swinging) or strongly avoid it?",opts:["Normal movement-seeking","Seeks more than typical","Seeks movement constantly","Strongly avoids all movement"]},
+    {domain:"Motor Skills",di:3,visual:"grossmotor",text:"How are your child's gross motor skills (running, jumping, climbing, balance)?",opts:["Age-appropriate","Slightly behind peers","Noticeably behind, needs support","Significant motor difficulties"]},
+    {domain:"Motor Skills",di:3,visual:"finemotor",text:"How are your child's fine motor skills (holding pencil, buttons, scissors)?",opts:["Age-appropriate","Slightly behind peers","Struggles with most fine motor","Very significant difficulties"]},
+    {domain:"Emotional Regulation",di:4,visual:"emotion",text:"How does your child handle frustration or when they cannot get what they want?",opts:["Manages well, self-calms","Gets upset but recovers in minutes","Prolonged meltdowns (30+ min)","Severe meltdowns with self-harm risk"]},
+    {domain:"Sensory Processing",di:2,visual:"food_q",text:"How selective is your child about food textures, smells, and appearance?",opts:["Eats a wide variety","Some preferences, manageable","Very limited, fewer than 10 foods","Extreme restriction, nutrition concern"]},
+    {domain:"Sleep",di:5,visual:"sleep",text:"Does your child have difficulty falling asleep or staying asleep at night?",opts:["Sleeps well most nights","Some nights are difficult","Regular problems (4+ nights/week)","Severe — sleeps under 5 hours most nights"]},
+    {domain:"Daily Living",di:6,visual:"selfcare",text:"How independently can your child manage self-care (dressing, toileting, eating)?",opts:["Fully independent for age","Needs some verbal reminders","Needs significant hands-on support","Fully dependent on caregiver"]},
+    {domain:"Daily Living",di:6,visual:"communication",text:"What is your child's primary method of communication?",opts:["Full sentences, clear speech","Single words or short phrases","Gestures, pointing, or pictures only","Non-verbal, no consistent method"]},
+  ],
+  hi: [
+    {domain:"सामाजिक संचार",di:0,visual:"eyecontact",text:"आपका बच्चा बातचीत या खेल के दौरान कितनी बार आँख मिलाता है?",opts:["अक्सर और स्वाभाविक रूप से","कभी-कभी, लेकिन थोड़े समय के लिए","कभी-कभी ही आँख मिलाता है","लगभग कभी नहीं"]},
+    {domain:"सामाजिक संचार",di:0,visual:"name",text:"जब आप अपने बच्चे का नाम बुलाते हैं, तो वह कैसे प्रतिक्रिया करता है?",opts:["तुरंत जवाब देता है","कुछ बार बुलाने पर जवाब देता है","कभी-कभी ही जवाब देता है","नाम पर बिल्कुल जवाब नहीं देता"]},
+    {domain:"सामाजिक संचार",di:0,visual:"smile",text:"क्या आपका बच्चा दूसरों के साथ मुस्कान या खुशी के भाव साझा करता है?",opts:["हाँ, नियमित रूप से","कभी-कभी","कभी-कभी ही","लगभग कभी नहीं"]},
+    {domain:"सामाजिक संचार",di:0,visual:"gesture",text:"क्या आपका बच्चा रुचि दिखाने के लिए इशारा करता है या संवाद के लिए हाव-भाव का उपयोग करता है?",opts:["हाँ, अक्सर इशारे करता है","कभी-कभी","बहुत कम","बिल्कुल इशारा या हाव-भाव नहीं करता"]},
+    {domain:"सामाजिक संचार",di:0,visual:"play",text:"क्या आपका बच्चा काल्पनिक या नाटकीय खेल खेलता है (जैसे घर-घर खेलना)?",opts:["हाँ, रचनात्मक काल्पनिक खेल","केवल बुनियादी नकल वाला खेल","ज्यादातर अकेले दोहराव वाला खेल","बिल्कुल काल्पनिक खेल नहीं"]},
+    {domain:"सामाजिक संचार",di:0,visual:"theory",text:"क्या आपका बच्चा समझता है कि दूसरों के अलग विचार या भावनाएँ हो सकती हैं?",opts:["हाँ, सहानुभूति और जागरूकता दिखाता है","आंशिक रूप से समझता है","समझने में कठिनाई होती है","दूसरों की भावनाओं की कोई समझ नहीं"]},
+    {domain:"सामाजिक संचार",di:0,visual:"social",text:"खेल के मैदान या कक्षा जैसी समूह स्थितियों में आपका बच्चा कैसा व्यवहार करता है?",opts:["सहज और भाग लेता है","कुछ सहायता से भाग लेता है","देखना पसंद करता है, शामिल होने से बचता है","समूह में बहुत परेशान हो जाता है"]},
+    {domain:"दोहराव व्यवहार",di:1,visual:"repeat",text:"क्या आपका बच्चा हाथ हिलाने, झूलने या घूमने जैसी दोहराव वाली हरकतें करता है?",opts:["कभी-कभी या कभी नहीं","तनाव में कभी-कभी","दिन भर अक्सर","लगभग हर समय"]},
+    {domain:"दोहराव व्यवहार",di:1,visual:"routine",text:"दैनिक दिनचर्या या वातावरण में बदलाव होने पर आपका बच्चा कैसी प्रतिक्रिया देता है?",opts:["आसानी से अनुकूल हो जाता है","हल्की परेशानी, जल्दी शांत हो जाता है","काफी परेशान होता है, शांत होने में समय लगता है","अत्यधिक परेशानी या मेल्टडाउन"]},
+    {domain:"दोहराव व्यवहार",di:1,visual:"interest",text:"क्या आपके बच्चे की बहुत तीव्र और सीमित रुचियाँ हैं?",opts:["कोई असामान्य सीमितता नहीं","हल्का — अन्य चीजों में भी रुचि","मध्यम — ज्यादातर एक क्षेत्र में","अत्यधिक — केवल एक ही विषय"]},
+    {domain:"संवेदी प्रक्रिया",di:2,visual:"touch",text:"स्पर्श, कपड़ों की बनावट, गले लगाने पर आपका बच्चा कैसी प्रतिक्रिया देता है?",opts:["कोई असामान्य संवेदनशीलता नहीं","कुछ बनावटों से हल्की संवेदनशीलता","स्पर्श से बचता है","किसी भी स्पर्श से अत्यधिक परेशानी"]},
+    {domain:"संवेदी प्रक्रिया",di:2,visual:"sound",text:"तेज या अचानक आवाजों पर आपका बच्चा कैसी प्रतिक्रिया देता है?",opts:["कोई खास प्रतिक्रिया नहीं","चौंकता है लेकिन जल्दी ठीक","कान ढकता है, बहुत परेशान","अत्यधिक परेशानी, भागने की कोशिश"]},
+    {domain:"संवेदी प्रक्रिया",di:2,visual:"movement",text:"क्या आपका बच्चा अत्यधिक हरकत चाहता है या इससे बचता है?",opts:["सामान्य हरकत पसंद करता है","सामान्य से ज्यादा हरकत चाहता है","हमेशा हरकत ढूंढता है","सभी हरकतों से बचता है"]},
+    {domain:"मोटर कौशल",di:3,visual:"grossmotor",text:"आपके बच्चे के बड़े मोटर कौशल (दौड़ना, कूदना, संतुलन) कैसे हैं?",opts:["उम्र के अनुसार सही","साथियों से थोड़ा पीछे","साथियों से काफी पीछे","बहुत बड़ी मोटर कठिनाइयाँ"]},
+    {domain:"मोटर कौशल",di:3,visual:"finemotor",text:"आपके बच्चे के सूक्ष्म मोटर कौशल (पेंसिल पकड़ना, बटन) कैसे हैं?",opts:["उम्र के अनुसार सही","साथियों से थोड़ा पीछे","ज्यादातर सूक्ष्म कार्यों में परेशानी","बहुत बड़ी कठिनाइयाँ"]},
+    {domain:"भावनात्मक नियंत्रण",di:4,visual:"emotion",text:"जब बच्चे को मनचाही चीज न मिले तो वह निराशा को कैसे संभालता है?",opts:["अच्छी तरह संभालता है","परेशान होता है लेकिन मिनटों में ठीक","लंबे मेल्टडाउन (30+ मिनट)","गंभीर मेल्टडाउन"]},
+    {domain:"संवेदी प्रक्रिया",di:2,visual:"food_q",text:"खाने की बनावट, गंध और रूप के बारे में आपका बच्चा कितना चुनिंदा है?",opts:["तरह-तरह का खाना खाता है","कुछ पसंद-नापसंद","बहुत सीमित, 10 से कम खाद्य पदार्थ","अत्यधिक प्रतिबंध, पोषण की चिंता"]},
+    {domain:"नींद",di:5,visual:"sleep",text:"क्या आपके बच्चे को रात में सोने में कठिनाई होती है?",opts:["ज्यादातर रातों को अच्छी नींद","कुछ रातें कठिन","नियमित समस्याएं (4+ रातें/सप्ताह)","गंभीर — 5 घंटे से कम नींद"]},
+    {domain:"दैनिक जीवन",di:6,visual:"selfcare",text:"आपका बच्चा कपड़े पहनने, शौचालय जाने जैसे काम कितने स्वतंत्र रूप से कर सकता है?",opts:["पूरी तरह स्वतंत्र","कुछ मौखिक याद दिलाने की जरूरत","काफी सहायता जरूरी","पूरी तरह निर्भर"]},
+    {domain:"दैनिक जीवन",di:6,visual:"communication",text:"आपके बच्चे का संवाद का मुख्य तरीका क्या है?",opts:["पूरे वाक्य, स्पष्ट बोलना","एकल शब्द या छोटे वाक्यांश","इशारे, संकेत, या चित्र","मौखिक नहीं"]},
+  ]
+};
+
+const DOMAIN_COLORS=["#5BB8F5","#FF7058","#FFB940","#4ECBA0","#9B8FFF","#2A87CC","#8FB87A"];
+
+const EXERCISES = {
+  en: [
+    {icon:"🤸", name:"Swinging & Rocking", desc:"10-15 min daily. Vestibular input helps regulate sensory processing and calms the nervous system.", tag:"Sensory"},
+    {icon:"🏃", name:"Obstacle Course", desc:"Set up soft pillows and tunnels. Builds gross motor skills and body awareness.", tag:"Motor"},
+    {icon:"🎵", name:"Rhythm & Music Clapping", desc:"Clap to simple rhythmic songs. Improves social attention and communication.", tag:"Social"},
+    {icon:"🧩", name:"Puzzle Sorting", desc:"Shape sorters and puzzles improve fine motor control and executive function.", tag:"Cognitive"},
+    {icon:"🫧", name:"Bubble Blowing", desc:"Following bubbles with eyes improves eye tracking and shared attention with parent.", tag:"Eye Contact"},
+    {icon:"🤲", name:"Sensory Bin Play", desc:"Dry rice, sand, or pasta in a bin. Gradually builds tolerance to textures.", tag:"Sensory"},
+    {icon:"🌀", name:"Spinning Top / Hoops", desc:"Rolling and spinning activities support vestibular integration.", tag:"Motor"},
+    {icon:"🏊", name:"Water Play", desc:"Pouring and splashing activities support sensory regulation and fine motor skills.", tag:"Sensory"},
+  ],
+  hi: [
+    {icon:"🤸", name:"झूलना और हिलना", desc:"रोज 10-15 मिनट। वेस्टिब्यूलर इनपुट संवेदी प्रक्रिया को नियंत्रित करता है।", tag:"संवेदी"},
+    {icon:"🏃", name:"बाधा पथ खेल", desc:"नरम तकिए और सुरंगें। बड़े मोटर कौशल और शरीर जागरूकता बनाता है।", tag:"मोटर"},
+    {icon:"🎵", name:"ताल और संगीत", desc:"सरल धुनों पर ताली बजाना। सामाजिक ध्यान बढ़ाता है।", tag:"सामाजिक"},
+    {icon:"🧩", name:"पहेली सुलझाना", desc:"शेप सॉर्टर और पहेलियाँ। सूक्ष्म मोटर नियंत्रण सुधारती हैं।", tag:"संज्ञानात्मक"},
+    {icon:"🫧", name:"बुलबुले उड़ाना", desc:"आँखों से बुलबुले का पीछा करना। आँख संपर्क और साझा ध्यान सुधारता है।", tag:"आँख संपर्क"},
+    {icon:"🤲", name:"संवेदी डिब्बा खेल", desc:"चावल, रेत या पास्ता। बनावट के प्रति सहनशीलता धीरे-धीरे बढ़ती है।", tag:"संवेदी"},
+    {icon:"🌀", name:"घुमाने वाले खिलौने", desc:"घूमने वाली गतिविधियाँ वेस्टिब्यूलर एकीकरण का समर्थन करती हैं।", tag:"मोटर"},
+    {icon:"🏊", name:"पानी से खेलना", desc:"डालना और छपछपाना संवेदी नियंत्रण और मोटर कौशल को सहारा देता है।", tag:"संवेदी"},
+  ]
+};
+
+const FOODS = {
+  en: {
+    good: [
+      {emoji:"🐟", name:"Fatty Fish", desc:"Omega-3 DHA/EPA supports brain connectivity and reduces inflammation linked to ASD behaviors.", tag:"Omega-3"},
+      {emoji:"🫐", name:"Blueberries", desc:"High in antioxidants. Reduces oxidative stress found elevated in ASD children.", tag:"Antioxidant"},
+      {emoji:"🥦", name:"Broccoli", desc:"Sulforaphane in broccoli shown to improve social behavior & communication in clinical trials.", tag:"Anti-inflammatory"},
+      {emoji:"🥚", name:"Eggs", desc:"Rich in choline supporting myelin formation and acetylcholine neurotransmission.", tag:"Brain Health"},
+      {emoji:"🌰", name:"Walnuts & Seeds", desc:"Magnesium & zinc support sensory regulation. Many ASD children show zinc deficiency.", tag:"Minerals"},
+      {emoji:"🥛", name:"Probiotic Yogurt", desc:"Gut microbiome studies (Nature, 2022) show links between gut bacteria and ASD behavioral symptoms.", tag:"Gut Health"},
+      {emoji:"🍠", name:"Sweet Potato", desc:"Vitamin B6 (pyridoxine) supports serotonin synthesis. Gfeller-Streit research notes B6 benefit.", tag:"Vitamin B6"},
+      {emoji:"🥑", name:"Avocado", desc:"Healthy fats and folate. Supports neural development and neurotransmitter function.", tag:"Folate"},
+    ],
+    avoid: [
+      {emoji:"🌾", name: lang==='en'?"Gluten (Wheat/Barley)":"ग्लूटेन", desc:"Casein-free/gluten-free diets shown to reduce GI distress and some behavioral symptoms (Rossignol, 2015)."},
+      {emoji:"🥛", name:"Casein (Dairy)", desc:"Casomorphin peptides may affect opioid receptors. Trial elimination under dietitian guidance."},
+      {emoji:"🎨", name:"Artificial Colors/Dyes", desc:"Tartrazine and Red 40 associated with increased hyperactivity in sensitive children."},
+      {emoji:"🍬", name:"High Sugar Foods", desc:"Blood sugar spikes worsen attention and emotional dysregulation in ASD children."},
+    ]
+  },
+  hi: {
+    good: [
+      {emoji:"🐟", name:"मछली (ओमेगा-3)", desc:"DHA/EPA मस्तिष्क संपर्क का समर्थन करता है और ASD से जुड़ी सूजन को कम करता है।", tag:"ओमेगा-3"},
+      {emoji:"🫐", name:"ब्लूबेरी", desc:"उच्च एंटीऑक्सीडेंट। ASD बच्चों में ऑक्सीडेटिव तनाव कम करता है।", tag:"एंटीऑक्सीडेंट"},
+      {emoji:"🥦", name:"ब्रोकोली", desc:"सल्फोराफेन सामाजिक व्यवहार और संचार में सुधार करता है।", tag:"सूजन-रोधी"},
+      {emoji:"🥚", name:"अंडे", desc:"कोलीन माइलिन निर्माण का समर्थन करता है। न्यूरोट्रांसमिशन के लिए जरूरी।", tag:"मस्तिष्क स्वास्थ्य"},
+      {emoji:"🌰", name:"अखरोट और बीज", desc:"मैग्नीशियम और जिंक संवेदी नियंत्रण का समर्थन करते हैं।", tag:"खनिज"},
+      {emoji:"🥛", name:"प्रोबायोटिक दही", desc:"आंत बैक्टीरिया और ASD व्यवहार के बीच संबंध है (Nature 2022)।", tag:"आंत स्वास्थ्य"},
+      {emoji:"🍠", name:"शकरकंद", desc:"विटामिन B6 सेरोटोनिन संश्लेषण का समर्थन करता है।", tag:"विटामिन B6"},
+      {emoji:"🥑", name:"एवोकाडो", desc:"स्वस्थ वसा और फोलेट। तंत्रिका विकास का समर्थन करता है।", tag:"फोलेट"},
+    ],
+    avoid: [
+      {emoji:"🌾", name:"ग्लूटेन (गेहूं/जौ)", desc:"GFCF आहार GI परेशानी और कुछ व्यवहार लक्षण कम कर सकता है।"},
+      {emoji:"🥛", name:"कैसिइन (डेयरी)", desc:"कैसोमॉर्फिन पेप्टाइड्स ओपियोइड रिसेप्टर्स को प्रभावित कर सकते हैं।"},
+      {emoji:"🎨", name:"कृत्रिम रंग/डाई", desc:"टार्ट्राज़िन और Red 40 संवेदनशील बच्चों में अति सक्रियता बढ़ाते हैं।"},
+      {emoji:"🍬", name:"अधिक चीनी", desc:"रक्त शर्करा के उतार-चढ़ाव ASD बच्चों में ध्यान और भावनात्मक नियंत्रण बिगाड़ते हैं।"},
+    ]
+  }
+};
+
+// ============ VISUAL SVGs ============
+function getVisual(type) {
+  const BG_COLORS = {
+    eyecontact: ['#E8F6FF','#D0ECFF'],
+    name: ['#FFF3DC','#FFE8B8'],
+    smile: ['#E0F7F0','#C8EFE4'],
+    gesture: ['#FFF3DC','#FFE8B8'],
+    play: ['#F0EEFF','#E0D8FF'],
+    theory: ['#FFF0ED','#FFE0D8'],
+    social: ['#E8F6FF','#D0ECFF'],
+    repeat: ['#FFF0ED','#FFE0D8'],
+    routine: ['#E8F6FF','#D0ECFF'],
+    interest: ['#FFF3DC','#FFE8B8'],
+    touch: ['#F0EEFF','#E0D8FF'],
+    sound: ['#FFF3DC','#FFE8B8'],
+    movement: ['#E0F7F0','#C8EFE4'],
+    grossmotor: ['#E8F6FF','#D0ECFF'],
+    finemotor: ['#FFF3DC','#FFE8B8'],
+    emotion: ['#FFF0ED','#FFE0D8'],
+    food_q: ['#E0F7F0','#C8EFE4'],
+    sleep: ['#F0EEFF','#E0D8FF'],
+    selfcare: ['#E8F6FF','#D0ECFF'],
+    communication: ['#E0F7F0','#C8EFE4'],
+  };
+  const bg = BG_COLORS[type] || ['#E8F6FF','#D0ECFF'];
+
+  const svgs = {
+    // Q1 - eyecontact: child and parent facing each other
+    eyecontact: `
+      <!-- Parent (left) -->
+      <circle cx="32" cy="58" r="22" fill="#FFD4A8"/>
+      <circle cx="24" cy="52" r="4.5" fill="#3A2A1A"/><circle cx="40" cy="52" r="4.5" fill="#3A2A1A"/>
+      <circle cx="25" cy="51" r="1.5" fill="white"/><circle cx="41" cy="51" r="1.5" fill="white"/>
+      <path d="M24 63 Q32 72 40 63" stroke="#C06030" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M12 78 Q14 60 32 60 Q50 60 52 78" fill="#5BB8F5" opacity="0.7"/>
+      <path d="M20 30 Q22 18 32 17 Q42 18 44 30 Q40 22 32 21 Q24 22 20 30Z" fill="#4A2C0A"/>
+      <!-- Child (right) -->
+      <circle cx="88" cy="62" r="18" fill="#FFCFA8"/>
+      <circle cx="82" cy="57" r="3.5" fill="#3A2A1A"/><circle cx="94" cy="57" r="3.5" fill="#3A2A1A"/>
+      <circle cx="83" cy="56" r="1.2" fill="white"/><circle cx="95" cy="56" r="1.2" fill="white"/>
+      <path d="M80 66 Q88 74 96 66" stroke="#C06030" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M72 80 Q74 65 88 65 Q102 65 104 80" fill="#FFB940" opacity="0.7"/>
+      <path d="M72 40 Q73 28 88 27 Q103 28 104 40 Q100 32 88 31 Q76 32 72 40Z" fill="#6B3A10"/>
+      <!-- Eyes meeting (dashes) -->
+      <line x1="54" y1="54" x2="70" y2="57" stroke="#5BB8F5" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="58" y="46" font-size="16">💫</text>`,
+
+    name: `
+      <circle cx="44" cy="56" r="22" fill="#FFCFA8"/>
+      <circle cx="36" cy="50" r="4" fill="#3A2A1A"/><circle cx="52" cy="50" r="4" fill="#3A2A1A"/>
+      <circle cx="37" cy="49" r="1.3" fill="white"/><circle cx="53" cy="49" r="1.3" fill="white"/>
+      <path d="M36 60 Q44 68 52 60" stroke="#C06030" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M24 78 Q26 62 44 62 Q62 62 64 78" fill="#FF7058" opacity="0.7"/>
+      <path d="M24 34 Q26 22 44 21 Q62 22 64 34 Q58 24 44 23 Q30 24 24 34Z" fill="#4A2C0A"/>
+      <path d="M72 46 Q76 38 86 42" stroke="#FFB940" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="86" y="38" font-size="22">📣</text>
+      <text x="92" y="58" font-size="14" fill="#C06030" font-weight="bold" font-family="Nunito,sans-serif">?</text>`,
+
+    smile: `
+      <circle cx="35" cy="55" r="22" fill="#FFCFA8"/>
+      <circle cx="27" cy="49" r="4" fill="#3A2A1A"/><circle cx="43" cy="49" r="4" fill="#3A2A1A"/>
+      <circle cx="28" cy="48" r="1.3" fill="white"/><circle cx="44" cy="48" r="1.3" fill="white"/>
+      <path d="M26 60 Q35 70 44 60" stroke="#C06030" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M14 78 Q16 62 35 62 Q54 62 56 78" fill="#4ECBA0" opacity="0.7"/>
+      <path d="M14 34 Q16 22 35 21 Q54 22 56 34 Q50 24 35 23 Q20 24 14 34Z" fill="#4A2C0A"/>
+      <!-- Second child faint smile -->
+      <circle cx="90" cy="58" r="18" fill="#FFCFA8" opacity="0.6"/>
+      <circle cx="84" cy="53" r="3" fill="#3A2A1A" opacity="0.4"/><circle cx="96" cy="53" r="3" fill="#3A2A1A" opacity="0.4"/>
+      <path d="M82 63 Q90 71 98 63" stroke="#C06030" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+      <text x="54" y="46" font-size="18">😊</text>`,
+
+    gesture: `
+      <circle cx="40" cy="50" r="22" fill="#FFCFA8"/>
+      <circle cx="32" cy="44" r="4" fill="#3A2A1A"/><circle cx="48" cy="44" r="4" fill="#3A2A1A"/>
+      <circle cx="33" cy="43" r="1.3" fill="white"/><circle cx="49" cy="43" r="1.3" fill="white"/>
+      <path d="M32 55 Q40 63 48 55" stroke="#C06030" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M20 78 Q22 62 40 62 Q58 62 60 78" fill="#9B8FFF" opacity="0.7"/>
+      <path d="M20 28 Q22 16 40 15 Q58 16 60 28 Q54 18 40 17 Q26 18 20 28Z" fill="#6B3A10"/>
+      <!-- Pointing arm/hand -->
+      <path d="M60 50 Q72 42 88 36" stroke="#FFCFA8" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="90" cy="35" r="8" fill="#FFCFA8"/>
+      <path d="M88 30 L92 26 L94 30" fill="#FFCFA8"/>
+      <text x="88" y="24" font-size="20">⭐</text>`,
+
+    play: `
+      <circle cx="55" cy="30" r="16" fill="#FFCFA8"/>
+      <circle cx="49" cy="26" r="3" fill="#3A2A1A"/><circle cx="61" cy="26" r="3" fill="#3A2A1A"/>
+      <path d="M50 33 Q55 39 60 33" stroke="#C06030" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M40 55 Q42 43 55 43 Q68 43 70 55" fill="#FFB940" opacity="0.7"/>
+      <rect x="14" y="58" width="26" height="26" rx="6" fill="#5BB8F5" opacity="0.85"/>
+      <circle cx="90" cy="71" r="14" fill="#FFB940" opacity="0.85"/>
+      <polygon points="104,56 118,76 90,76" fill="#FF7058" opacity="0.85"/>
+      <path d="M48 72 L68 72" stroke="#4ECBA0" stroke-width="3" stroke-linecap="round"/>`,
+
+    theory: `
+      <circle cx="32" cy="58" r="18" fill="#FFCFA8"/>
+      <circle cx="26" cy="53" r="3" fill="#3A2A1A"/><circle cx="38" cy="53" r="3" fill="#3A2A1A"/>
+      <path d="M26 63 Q32 70 38 63" stroke="#C06030" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M16 78 Q18 64 32 64 Q46 64 48 78" fill="#9B8FFF" opacity="0.7"/>
+      <circle cx="90" cy="58" r="18" fill="#FFCFA8"/>
+      <circle cx="84" cy="53" r="3" fill="#3A2A1A"/><circle cx="96" cy="53" r="3" fill="#3A2A1A"/>
+      <path d="M84 65 Q90 72 96 65" stroke="#C06030" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <path d="M74 78 Q76 64 90 64 Q104 64 106 78" fill="#FFB940" opacity="0.5"/>
+      <!-- Thought cloud between them -->
+      <circle cx="61" cy="30" r="14" fill="white" stroke="#9B8FFF" stroke-width="2"/>
+      <text x="55" y="36" font-size="18">💭</text>
+      <circle cx="50" cy="48" r="4" fill="white" stroke="#9B8FFF" stroke-width="1.5"/>
+      <circle cx="40" cy="54" r="2.5" fill="white" stroke="#9B8FFF" stroke-width="1.5"/>`,
+
+    social: `
+      <circle cx="60" cy="24" r="14" fill="#FFCFA8"/>
+      <circle cx="55" cy="20" r="2.5" fill="#3A2A1A"/><circle cx="65" cy="20" r="2.5" fill="#3A2A1A"/>
+      <path d="M55 28 Q60 33 65 28" stroke="#C06030" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <circle cx="22" cy="55" r="12" fill="#FFCFA8" opacity="0.75"/>
+      <circle cx="98" cy="55" r="12" fill="#FFCFA8" opacity="0.75"/>
+      <circle cx="38" cy="62" r="11" fill="#FFCFA8" opacity="0.65"/>
+      <circle cx="82" cy="62" r="11" fill="#FFCFA8" opacity="0.65"/>
+      <path d="M60 38 Q60 46 60 50" stroke="#5BB8F5" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 74 Q44 84 76 84 Q94 84 110 74" stroke="#4ECBA0" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+
+    repeat: `
+      <circle cx="60" cy="55" r="42" fill="none" stroke="#FF7058" stroke-width="4" stroke-dasharray="8,4" opacity="0.5"/>
+      <path d="M62 14 A42 42 0 1 1 18 57" stroke="#FF7058" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <polygon points="16,46 10,62 28,58" fill="#FF7058"/>
+      <circle cx="60" cy="55" r="15" fill="#FFCFA8"/>
+      <circle cx="54" cy="51" r="3" fill="#3A2A1A"/><circle cx="66" cy="51" r="3" fill="#3A2A1A"/>
+      <path d="M54 60 Q60 65 66 60" stroke="#C06030" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+
+    routine: `
+      <circle cx="60" cy="58" r="44" fill="#E8F6FF" stroke="#5BB8F5" stroke-width="2.5"/>
+      <line x1="60" y1="58" x2="60" y2="20" stroke="#2A87CC" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="60" y1="58" x2="90" y2="74" stroke="#5BB8F5" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="60" cy="58" r="6" fill="#2A87CC"/>
+      <circle cx="60" cy="20" r="4" fill="#FF7058"/>
+      <circle cx="98" cy="58" r="4" fill="#FFB940"/>
+      <circle cx="60" cy="96" r="4" fill="#4ECBA0"/>
+      <circle cx="22" cy="58" r="4" fill="#9B8FFF"/>
+      <text x="48" y="15" font-size="12">🌅</text>`,
+
+    interest: `
+      <rect x="20" y="28" width="80" height="60" rx="10" fill="white" stroke="#FFB940" stroke-width="2.5"/>
+      <rect x="32" y="42" width="56" height="8" rx="4" fill="#5BB8F5" opacity="0.9"/>
+      <rect x="32" y="56" width="40" height="7" rx="3.5" fill="#4ECBA0" opacity="0.7"/>
+      <rect x="32" y="68" width="50" height="7" rx="3.5" fill="#9B8FFF" opacity="0.5"/>
+      <circle cx="90" cy="28" r="16" fill="#FFB940" opacity="0.9"/>
+      <text x="83" y="35" font-size="20">!</text>
+      <text x="10" y="28" font-size="20">🔭</text>`,
+
+    touch: `
+      <!-- Fabric/texture representation -->
+      <rect x="18" y="40" width="50" height="50" rx="8" fill="#E0D8FF" stroke="#9B8FFF" stroke-width="2"/>
+      <line x1="28" y1="40" x2="28" y2="90" stroke="#9B8FFF" stroke-width="1.5" opacity="0.5"/>
+      <line x1="38" y1="40" x2="38" y2="90" stroke="#9B8FFF" stroke-width="1.5" opacity="0.5"/>
+      <line x1="48" y1="40" x2="48" y2="90" stroke="#9B8FFF" stroke-width="1.5" opacity="0.5"/>
+      <line x1="58" y1="40" x2="58" y2="90" stroke="#9B8FFF" stroke-width="1.5" opacity="0.5"/>
+      <!-- Hand -->
+      <path d="M75 78 L70 42 Q70 30 82 30 Q94 30 94 42 L94 62 L100 54 Q104 47 111 51 Q118 56 114 65 L107 82 Q101 96 88 96 L84 96 Q74 96 70 86 Z" fill="#FFCFA8" stroke="#E8C090" stroke-width="2"/>
+      <text x="16" y="36" font-size="16">👕</text>`,
+
+    sound: `
+      <circle cx="42" cy="58" r="22" fill="#FFCFA8"/>
+      <circle cx="35" cy="52" r="3.5" fill="#3A2A1A"/><circle cx="49" cy="52" r="3.5" fill="#3A2A1A"/>
+      <path d="M35 63 Q42 70 49 63" stroke="#C06030" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- Sound waves -->
+      <path d="M72 44 Q84 58 72 72" stroke="#FFB940" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M80 36 Q96 58 80 80" stroke="#FFB940" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <path d="M88 28 Q108 58 88 88" stroke="#FFB940" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.4"/>
+      <!-- Ear / covered -->
+      <path d="M30 38 Q22 38 22 48 Q22 58 30 58" stroke="#E8C090" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="50" y="28" font-size="16">🔊</text>`,
+
+    movement: `
+      <!-- Child spinning/swinging -->
+      <circle cx="60" cy="26" r="14" fill="#FFCFA8"/>
+      <circle cx="54" cy="22" r="2.5" fill="#3A2A1A"/><circle cx="66" cy="22" r="2.5" fill="#3A2A1A"/>
+      <path d="M54 30 Q60 36 66 30" stroke="#C06030" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M46 50 Q48 38 60 38 Q72 38 74 50" fill="#4ECBA0" opacity="0.7"/>
+      <!-- Swing ropes -->
+      <line x1="60" y1="50" x2="28" y2="14" stroke="#8B6A40" stroke-width="2.5"/>
+      <line x1="60" y1="50" x2="92" y2="14" stroke="#8B6A40" stroke-width="2.5"/>
+      <!-- Motion arcs -->
+      <path d="M20 70 Q60 45 100 70" stroke="#5BB8F5" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="5,3"/>
+      <path d="M14 80 Q60 50 106 80" stroke="#5BB8F5" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="4,3" opacity="0.5"/>`,
+
+    grossmotor: `
+      <!-- Child running -->
+      <circle cx="50" cy="20" r="13" fill="#FFCFA8"/>
+      <circle cx="44" cy="16" r="2.5" fill="#3A2A1A"/><circle cx="56" cy="16" r="2.5" fill="#3A2A1A"/>
+      <path d="M44 23 Q50 29 56 23" stroke="#C06030" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- Running body -->
+      <line x1="50" y1="33" x2="50" y2="58" stroke="#FF7058" stroke-width="4" stroke-linecap="round"/>
+      <line x1="50" y1="42" x2="28" y2="54" stroke="#FF7058" stroke-width="3" stroke-linecap="round"/>
+      <line x1="50" y1="42" x2="68" y2="36" stroke="#FF7058" stroke-width="3" stroke-linecap="round"/>
+      <line x1="50" y1="58" x2="32" y2="78" stroke="#FF7058" stroke-width="4" stroke-linecap="round"/>
+      <line x1="50" y1="58" x2="72" y2="70" stroke="#FF7058" stroke-width="4" stroke-linecap="round"/>
+      <!-- Motion lines -->
+      <line x1="10" y1="48" x2="26" y2="48" stroke="#5BB8F5" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <line x1="14" y1="58" x2="26" y2="58" stroke="#5BB8F5" stroke-width="2" stroke-linecap="round" opacity="0.4"/>`,
+
+    finemotor: `
+      <!-- Pencil & hand -->
+      <path d="M55 80 L50 38 Q50 27 62 27 Q74 27 74 38 L74 56 L80 46 Q84 40 91 45 Q98 49 94 58 L86 76 Q80 89 67 89 L63 89 Q54 89 50 81 Z" fill="#FFCFA8" stroke="#E8C090" stroke-width="2"/>
+      <!-- Pencil -->
+      <rect x="18" y="26" width="8" height="52" rx="3" fill="#FFB940" transform="rotate(-30 18 26)"/>
+      <polygon points="18,72 26,72 22,84" fill="#FF7058" transform="rotate(-30 18 26)"/>
+      <line x1="78" y1="30" x2="108" y2="24" stroke="#5BB8F5" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="80" y1="42" x2="105" y2="38" stroke="#5BB8F5" stroke-width="2" stroke-linecap="round" opacity="0.6"/>`,
+
+    emotion: `
+      <!-- Happy face -->
+      <circle cx="34" cy="58" r="24" fill="#4ECBA0" opacity="0.2"/>
+      <circle cx="34" cy="54" r="20" fill="#FFCFA8"/>
+      <circle cx="27" cy="49" r="3.5" fill="#3A2A1A"/><circle cx="41" cy="49" r="3.5" fill="#3A2A1A"/>
+      <circle cx="28" cy="48" r="1.2" fill="white"/><circle cx="42" cy="48" r="1.2" fill="white"/>
+      <path d="M26 59 Q34 69 42 59" stroke="#C06030" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- Upset face -->
+      <circle cx="90" cy="58" r="24" fill="#FF7058" opacity="0.15"/>
+      <circle cx="90" cy="54" r="20" fill="#FFCFA8"/>
+      <circle cx="83" cy="49" r="3.5" fill="#3A2A1A"/><circle cx="97" cy="49" r="3.5" fill="#3A2A1A"/>
+      <path d="M83 65 Q90 55 97 65" stroke="#C06030" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="20" y="88" font-size="18">😌</text>
+      <text x="76" y="88" font-size="18">😤</text>`,
+
+    food_q: `
+      <circle cx="60" cy="55" r="40" fill="white" stroke="#4ECBA0" stroke-width="2.5"/>
+      <!-- Plate items -->
+      <circle cx="52" cy="48" r="10" fill="#4ECBA0" opacity="0.9"/>
+      <circle cx="68" cy="44" r="8" fill="#FFB940" opacity="0.8"/>
+      <circle cx="60" cy="64" r="9" fill="#FF7058" opacity="0.7"/>
+      <circle cx="44" cy="62" r="7" fill="#9B8FFF" opacity="0.6"/>
+      <!-- Crossed utensils -->
+      <line x1="16" y1="30" x2="22" y2="82" stroke="#5BB8F5" stroke-width="3" stroke-linecap="round"/>
+      <line x1="24" y1="30" x2="18" y2="82" stroke="#5BB8F5" stroke-width="3" stroke-linecap="round"/>
+      <text x="78" y="88" font-size="18">🥄</text>`,
+
+    sleep: `
+      <circle cx="56" cy="58" r="40" fill="#E8E4FF"/>
+      <path d="M56 20 A38 38 0 0 0 56 96 A28 28 0 0 1 56 20 Z" fill="#C0B8FF" opacity="0.6"/>
+      <!-- Moon -->
+      <circle cx="56" cy="58" r="22" fill="#9B8FFF" opacity="0.3"/>
+      <circle cx="68" cy="50" r="14" fill="#E8E4FF"/>
+      <!-- Stars -->
+      <text x="88" y="30" font-size="16">⭐</text>
+      <text x="18" y="40" font-size="12">✨</text>
+      <text x="96" y="68" font-size="14">🌙</text>
+      <text x="16" y="72" font-size="10">💫</text>
+      <!-- Sleeping child -->
+      <circle cx="42" cy="68" r="12" fill="#FFCFA8"/>
+      <path d="M35 72 Q42 78 49 72" stroke="#C06030" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <line x1="35" y1="65" x2="49" y2="65" stroke="#3A2A1A" stroke-width="2" stroke-linecap="round" opacity="0.5"/>`,
+
+    selfcare: `
+      <circle cx="50" cy="32" r="16" fill="#FFCFA8"/>
+      <circle cx="44" cy="28" r="3" fill="#3A2A1A"/><circle cx="56" cy="28" r="3" fill="#3A2A1A"/>
+      <path d="M44 36 Q50 43 56 36" stroke="#C06030" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M34 60 Q36 48 50 48 Q64 48 66 60 L66 82 Q50 88 34 82 Z" fill="#5BB8F5" opacity="0.7"/>
+      <!-- Clothing/shirt items -->
+      <rect x="80" y="38" width="28" height="22" rx="5" fill="#FFB940" opacity="0.8"/>
+      <circle cx="94" cy="70" r="12" fill="#4ECBA0" opacity="0.7"/>
+      <text x="84" y="35" font-size="14">👕</text>
+      <text x="87" y="84" font-size="12">🪥</text>`,
+
+    communication: `
+      <!-- Speech bubble parent -->
+      <rect x="8" y="18" width="68" height="44" rx="14" fill="#5BB8F5" opacity="0.8"/>
+      <path d="M18 62 L10 78 L48 66" fill="#5BB8F5" opacity="0.8"/>
+      <!-- Text lines inside -->
+      <line x1="20" y1="32" x2="62" y2="32" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="20" y1="44" x2="52" y2="44" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+      <!-- Response bubble smaller -->
+      <rect x="52" y="46" width="58" height="38" rx="12" fill="#E0F7F0" stroke="#4ECBA0" stroke-width="2"/>
+      <path d="M100" y1="84" x2="110" y2="98" fill="none"/>
+      <text x="62" y="70" font-size="16">💬</text>
+      <text x="96" y="78" font-size="14">👋</text>`,
+  };
+  const bg1 = bg[0], bg2 = bg[1];
+  const svgContent = svgs[type] || svgs['eyecontact'];
+  return `<svg class="q-visual-bg" viewBox="0 0 120 100" preserveAspectRatio="xMidYMid meet">
+    <defs><linearGradient id="vbg_${type}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${bg1}"/>
+      <stop offset="100%" stop-color="${bg2}"/>
+    </linearGradient></defs>
+    <rect width="120" height="100" fill="url(#vbg_${type})"/>
+  </svg>
+  <svg class="q-visual-content" viewBox="0 0 120 100" width="200" height="160">
+    ${svgContent}
+  </svg>`;
+}
+
+// Age group visual
+function getAgeVisual() {
+  return `<svg viewBox="0 0 240 140" width="240" height="140">
+    <defs>
+      <linearGradient id="ageBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#E8F6FF"/>
+        <stop offset="100%" stop-color="#F0EEFF"/>
+      </linearGradient>
+    </defs>
+    <rect width="240" height="140" fill="url(#ageBg)"/>
+    <!-- Age group illustrations -->
+    <!-- Baby 1-2 -->
+    <circle cx="30" cy="60" r="16" fill="#FFCFA8"/>
+    <circle cx="26" cy="56" r="2.5" fill="#3A2A1A"/><circle cx="34" cy="56" r="2.5" fill="#3A2A1A"/>
+    <path d="M25 63 Q30 68 35 63" stroke="#C06030" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M16 80 Q17 72 30 72 Q43 72 44 80" fill="#FFB940" opacity="0.7"/>
+    <path d="M14 44 Q15 36 30 35 Q45 36 46 44 Q42 38 30 37 Q18 38 14 44Z" fill="#8B5A2A"/>
+    <!-- Child 3-5 -->
+    <circle cx="80" cy="56" r="18" fill="#FFCFA8"/>
+    <circle cx="74" cy="51" r="3" fill="#3A2A1A"/><circle cx="86" cy="51" r="3" fill="#3A2A1A"/>
+    <path d="M74 61 Q80 67 86 61" stroke="#C06030" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M62 80 Q64 65 80 65 Q96 65 98 80" fill="#5BB8F5" opacity="0.7"/>
+    <path d="M62 38 Q64 26 80 25 Q96 26 98 38 Q94 30 80 29 Q66 30 62 38Z" fill="#4A2C0A"/>
+    <!-- Child 6-9 -->
+    <circle cx="160" cy="52" r="20" fill="#FFCFA8"/>
+    <circle cx="153" cy="47" r="3.5" fill="#3A2A1A"/><circle cx="167" cy="47" r="3.5" fill="#3A2A1A"/>
+    <path d="M153 58 Q160 65 167 58" stroke="#C06030" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M140 80 Q142 63 160 63 Q178 63 180 80" fill="#4ECBA0" opacity="0.7"/>
+    <path d="M140 33 Q142 20 160 19 Q178 20 180 33 Q174 24 160 23 Q146 24 140 33Z" fill="#6B3A10"/>
+    <!-- Teen 10-14 -->
+    <circle cx="218" cy="48" r="20" fill="#FFCFA8"/>
+    <circle cx="211" cy="43" r="3.5" fill="#3A2A1A"/><circle cx="225" cy="43" r="3.5" fill="#3A2A1A"/>
+    <path d="M211 55 Q218 62 225 55" stroke="#C06030" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M198 80 Q200 61 218 61 Q236 61 238 80" fill="#9B8FFF" opacity="0.7"/>
+    <path d="M198 30 Q200 16 218 15 Q236 16 238 30 Q232 21 218 20 Q204 21 198 30Z" fill="#2D1B0A"/>
+    <!-- Age labels -->
+    <text x="18" y="100" font-size="9" fill="#6B7F96" font-weight="bold" font-family="Nunito,sans-serif">1-2y</text>
+    <text x="65" y="100" font-size="9" fill="#6B7F96" font-weight="bold" font-family="Nunito,sans-serif">3-5y</text>
+    <text x="148" y="100" font-size="9" fill="#6B7F96" font-weight="bold" font-family="Nunito,sans-serif">6-9y</text>
+    <text x="208" y="100" font-size="9" fill="#6B7F96" font-weight="bold" font-family="Nunito,sans-serif">10-14y</text>
+  </svg>`;
+}
+
+// ============ LANGUAGE ============
+function setLang(l) {
+  lang = l;
+  document.getElementById('btnEN').classList.toggle('active', l==='en');
+  document.getElementById('btnHI').classList.toggle('active', l==='hi');
+  applyStrings();
+  if(document.getElementById('questionView').style.display !== 'none') renderQuestion();
+  if(assessmentDone) buildResultScreen();
+}
+
+function applyStrings() {
+  const s = STRINGS[lang];
+  document.getElementById('headerSub').textContent = s.headerSub;
+  ['assess','result','pricing','arch'].forEach((t,i) => {
+    document.getElementById('tab'+i+'lbl').textContent = s.tabs[i];
+  });
+  document.getElementById('startTitle').textContent = s.startTitle;
+  document.getElementById('startSub').textContent = s.startSub;
+  document.getElementById('statQlbl').textContent = s.statQlbl;
+  document.getElementById('statDlbl').textContent = s.statDlbl;
+  document.getElementById('statMlbl').textContent = s.statMlbl;
+  document.getElementById('btnStart').textContent = s.btnStart;
+  document.getElementById('resultEmptyText').textContent = s.resultEmptyText;
+  document.getElementById('btnGoAssess').textContent = s.btnGoAssess;
+  document.getElementById('pricingTitle').textContent = s.pricingTitle;
+  document.getElementById('pricingSubtitle').textContent = s.pricingSubtitle;
+  document.getElementById('clinicCompare').textContent = s.clinicCompare;
+  // Pricing
+  ['1','2','3'].forEach(n => {
+    document.getElementById('badge'+n).textContent = s['badge'+n];
+    document.getElementById('plan'+n+'Name').textContent = s['plan'+n+'Name'];
+    document.getElementById('plan'+n+'Desc').textContent = s['plan'+n+'Desc'];
+    document.getElementById('plan'+n+'Period').textContent = s['plan'+n+'Period'];
+    document.getElementById('plan'+n+'Features').innerHTML = s['plan'+n+'Features'].map(f => `<div class="price-feat"><span class="feat-check">✓</span><span>${f}</span></div>`).join('');
+    document.getElementById('plan'+n+'Cta').textContent = s['plan'+n+'Cta'];
+  });
+  // Architecture
+  const al = s.archLayers;
+  document.getElementById('archWrap').innerHTML = `<div class="section-title"><span class="s-icon">⚙️</span>${s.archTitle}</div>` +
+    al.map((l,i) => `
+      <div class="arch-layer" style="animation-delay:${i*0.06}s">
+        <div class="arch-num">${i+1}</div>
+        <div><div class="arch-layer-name">${l.name}</div><div class="arch-layer-desc">${l.desc}</div></div>
+      </div>
+      ${i<al.length-1?'<div class="arch-connector"></div>':''}
+    `).join('');
+}
+
+// ============ TAB / SCREEN ============
+function switchTab(t) {
+  ['assess','result','pricing','arch'].forEach((id,i) => {
+    document.getElementById('tab'+i).classList.toggle('active', id===t);
+    document.getElementById('screen-'+id).classList.toggle('active', id===t);
+  });
+  window.scrollTo(0,0);
+}
+
+// ============ ASSESSMENT ============
+function startAssessment() {
+  document.getElementById('startView').style.display='none';
+  document.getElementById('questionView').style.display='flex';
+  currentQ = 0;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const s = STRINGS[lang];
+  // Build 5-star progress indicator
+  const stars = Array.from({length:5},(_,i)=>`<span class="progress-star${Math.floor(currentQ/4.2)>=i?' lit':''}">⭐</span>`).join('');
+  document.getElementById('progressStars').innerHTML = stars;
+
+  document.getElementById('progressFill').style.width = `${((currentQ+1)/21)*100}%`;
+  document.getElementById('btnBack').disabled = currentQ===0;
+  document.getElementById('btnBack').textContent = s.btnBack;
+  document.getElementById('btnNext').disabled = answers[currentQ]===null;
+  document.getElementById('btnNext').textContent = currentQ===20 ? s.btnSeeResults : s.btnNext;
+
+  // Q0 = age question
+  if(currentQ === 0) {
+    document.getElementById('qCounter').textContent = s.qOf.replace('{a}',1);
+    document.getElementById('domainTag').textContent = s.ageDomainLabel;
+    document.getElementById('qCardWrap').innerHTML = `
+      <div class="q-card">
+        <div class="q-visual">${getAgeVisual()}</div>
+        <div class="q-body">
+          <div class="q-num">${s.qOf.replace('{a}',1)} · ${s.ageDomainLabel}</div>
+          <div class="q-text">${s.ageQuestion}</div>
+        </div>
+      </div>`;
+    document.getElementById('optionsWrap').innerHTML = `<div class="age-grid">` +
+      s.ageOpts.map((opt,i) => `
+        <button class="age-btn${answers[0]===i?' selected':''}" onclick="selectAgeOpt(${i})">
+          <div class="age-icon">${opt.emoji}</div>
+          <div class="age-label">${opt.label}</div>
+          <div class="age-sub">${opt.sub}</div>
+        </button>`).join('') + `</div>`;
+    return;
+  }
+
+  // Regular question (index offset: currentQ-1 maps to QUESTIONS array)
+  const q = QUESTIONS[lang][currentQ-1];
+  document.getElementById('qCounter').textContent = s.qOf.replace('{a}', currentQ+1);
+  document.getElementById('domainTag').textContent = q.domain;
+  document.getElementById('qCardWrap').innerHTML = `
+    <div class="q-card">
+      <div class="q-visual">${getVisual(q.visual)}</div>
+      <div class="q-body">
+        <div class="q-num">${s.qOf.replace('{a}',currentQ+1)} · ${q.domain}</div>
+        <div class="q-text">${q.text}</div>
+      </div>
+    </div>`;
+  document.getElementById('optionsWrap').innerHTML = q.opts.map((o,i) => `
+    <button class="opt-btn${answers[currentQ]===i?' selected':''}" onclick="selectOpt(${i})">
+      <div class="opt-radio"></div><span>${o}</span>
+    </button>`).join('');
+}
+
+function selectAgeOpt(i) {
+  answers[0] = i;
+  document.querySelectorAll('.age-btn').forEach((b,j)=>b.classList.toggle('selected',j===i));
+  document.getElementById('btnNext').disabled = false;
+}
+
+function selectOpt(i) {
+  answers[currentQ]=i;
+  document.getElementById('btnNext').disabled=false;
+  document.querySelectorAll('.opt-btn').forEach((b,j)=>b.classList.toggle('selected',j===i));
+}
+
+function nextQ() {
+  if(answers[currentQ]===null) return;
+  if(currentQ===20){finishAssessment();return;}
+  currentQ++;
+  renderQuestion();
+  window.scrollTo(0,0);
+}
+function prevQ() {
+  if(currentQ>0){currentQ--;renderQuestion();window.scrollTo(0,0);}
+}
+function finishAssessment() {
+  assessmentDone=true;
+  computeScores();
+  buildResultScreen();
+  switchTab('result');
+}
+
+function computeScores() {
+  let t=new Array(7).fill(0), c=new Array(7).fill(0);
+  // Skip index 0 (age), use indices 1-20
+  QUESTIONS['en'].forEach((q,i)=>{
+    const ai = i+1; // answer index
+    if(answers[ai]!==null){
+      let w=q.di===0?2:1;
+      t[q.di]+=answers[ai]*w;
+      c[q.di]+=w;
+    }
+  });
+  domainScores=t.map((v,i)=>c[i]>0?Math.round((v/(c[i]*3))*100):0);
+}
+
+function getLevel() {
+  const s = STRINGS[lang];
+  const avg=Math.round(domainScores.reduce((a,b)=>a+b,0)/domainScores.length);
+  if(avg<30) return{...s.level1,sessions:3,mins:20};
+  if(avg<60) return{...s.level2,sessions:5,mins:30};
+  return{...s.level3,sessions:5,mins:45};
+}
+
+function buildResultScreen() {
+  const s = STRINGS[lang];
+  const lv = getLevel();
+  const sensory = domainScores[2]>50?s.sensoryHyper:s.sensoryHypo;
+  const motor = domainScores[3]>50?s.motorNeeds:s.motorOk;
+  const activeDays = lv.sessions===3?[0,2,4]:[0,1,2,3,4];
+  const ageLabel = s.ageOpts && answers[0]!==null ? s.ageOpts[answers[0]].label : '';
+
+  const dayChips = s.days.map((d,i)=>`
+    <div class="day-chip${activeDays.includes(i)?' active':''}">
+      <span class="dc-name">${d}</span>
+      <span>${activeDays.includes(i)?lv.mins+'m':'—'}</span>
+    </div>`).join('');
+
+  const domainBars = domainScores.map((sc,i)=>`
+    <div class="domain-item">
+      <div class="domain-meta">
+        <span>${s.domainNames[i]}</span>
+        <span class="domain-score">${sc}%</span>
+      </div>
+      <div class="domain-bar">
+        <div class="domain-fill" style="width:${sc}%;background:${DOMAIN_COLORS[i]}"></div>
+      </div>
+    </div>`).join('');
+
+  // Exercises
+  const exItems = EXERCISES[lang].map(e=>`
+    <div class="exercise-item">
+      <div class="ex-icon">${e.icon}</div>
+      <div>
+        <div class="ex-name">${e.name}</div>
+        <div class="ex-desc">${e.desc}</div>
+        <span class="ex-tag">${e.tag}</span>
+      </div>
+    </div>`).join('');
+
+  // Food
+  const foodItems = FOODS[lang].good.map(f=>`
+    <div class="food-card">
+      <div class="food-emoji">${f.emoji}</div>
+      <div class="food-name">${f.name}</div>
+      <div class="food-desc">${f.desc}</div>
+      <span class="food-tag">${f.tag}</span>
+    </div>`).join('');
+
+  const avoidItems = FOODS[lang].avoid.map(f=>`
+    <div class="food-avoid-item">
+      <span style="font-size:20px">${f.emoji}</span>
+      <div>
+        <div style="font-size:12px;font-weight:800;margin-bottom:2px">${f.name}</div>
+        <div style="font-size:11px;font-weight:600;color:#888;line-height:1.4">${f.desc}</div>
+      </div>
+    </div>`).join('');
+
+  const levelEmoji = lv.sessions===3?'🌱':lv.sessions===5&&lv.mins===30?'🌿':'🌳';
+
+  document.getElementById('resultContent').innerHTML=`
+    <div class="result-header">
+      <div class="result-confetti">${levelEmoji}</div>
+      <div class="result-level-badge">${s.resultComplete}${ageLabel?' · '+ageLabel:''}</div>
+      <div class="result-level-name">${lv.name}</div>
+      <div class="result-level-sub">${lv.sub}</div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title"><span class="s-icon">🗓️</span>${s.planTitle}</div>
+      <div class="plan-row"><div class="plan-dot"></div><span>${s.sessionsLabel}</span><strong style="margin-left:auto">${lv.sessions}x / week</strong></div>
+      <div class="plan-row"><div class="plan-dot"></div><span>${s.durationLabel}</span><strong style="margin-left:auto">${lv.mins} min</strong></div>
+      <div class="plan-row"><div class="plan-dot"></div><span>${s.sensoryLabel}</span><strong style="margin-left:auto">${sensory}</strong></div>
+      <div class="plan-row"><div class="plan-dot"></div><span>${s.motorLabel}</span><strong style="margin-left:auto">${motor}</strong></div>
+      <div class="plan-row"><div class="plan-dot"></div><span>${s.reassessLabel}</span><strong style="margin-left:auto">4 ${lang==='hi'?'हफ्ते':'weeks'}</strong></div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title"><span class="s-icon">📅</span>${s.week1Title}</div>
+      <div class="week-chips">${dayChips}</div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title"><span class="s-icon">📊</span>${s.domainScoresTitle}</div>
+      ${domainBars}
+    </div>
+
+    <div class="section-card">
+      <div class="section-title"><span class="s-icon">🏃</span>${s.exercisesTitle}</div>
+      <div class="exercise-list">${exItems}</div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title"><span class="s-icon">🥗</span>${s.foodTitle}</div>
+      <div class="food-grid">${foodItems}</div>
+      <div style="margin-top:14px">
+        <div class="section-title" style="margin-bottom:8px"><span class="s-icon">⚠️</span>${s.foodAvoidTitle}</div>
+        <div class="food-avoid">${avoidItems}</div>
+      </div>
+      <div class="food-ref">${s.foodRefLabel}</div>
+    </div>
+
+    <button class="btn-view-plans" onclick="switchTab('pricing')">${s.btnViewPlans}</button>
+    <div style="height:20px"></div>`;
+
+  document.getElementById('resultEmpty').style.display='none';
+  document.getElementById('resultContent').style.display='flex';
+  document.getElementById('resultContent').style.flexDirection='column';
+}
+
+// ============ INIT ============
+document.getElementById('resultEmpty').style.display='flex';
+document.getElementById('resultContent').style.display='none';
+applyStrings();
+</script>
+</body>
+</html>

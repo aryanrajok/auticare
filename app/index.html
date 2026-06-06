@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AutiCare India — AI-Powered Child Autism Assessment & Home Therapy</title>
+<meta name="description" content="AutiCare India - AI-powered child autism assessment and home therapy platform. Clinical-grade therapy starting at ₹0. Bilingual EN/HI support.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- MOBILE FRAME (Samsung Galaxy A15 viewport) -->
+<div class="mobile-frame" id="mobileFrame">
+  <!-- ZOOM CONTROLS -->
+  <div class="zoom-controls" id="zoomControls">
+    <button class="zoom-btn" onclick="zoomIn()" title="Zoom In">+</button>
+    <button class="zoom-btn" onclick="zoomOut()" title="Zoom Out">−</button>
+  </div>
+
+  <div class="app-shell" id="appShell">
+
+    <!-- ========== SPLASH SCREEN ========== -->
+    <div class="screen active" id="screen-splash">
+      <div class="splash-container">
+        <div class="splash-stars">
+          <span class="splash-star s1">⭐</span>
+          <span class="splash-star s2">✨</span>
+          <span class="splash-star s3">⭐</span>
+          <span class="splash-star s4">✨</span>
+          <span class="splash-star s5">💫</span>
+        </div>
+        <div class="splash-logo-wrap">
+          <div class="splash-icon">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+              <!-- Brain -->
+              <path d="M20 35 C15 35 12 30 14 25 C10 23 10 17 15 15 C15 10 22 8 26 12 C28 8 34 8 36 12 C40 8 47 10 47 15 C52 17 52 23 48 25 C50 30 47 35 42 35" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <!-- Star -->
+              <path d="M38 12 L40 16 L44 16 L41 19 L42 23 L38 21 L34 23 L35 19 L32 16 L36 16 Z" fill="white" opacity="0.9"/>
+              <!-- Heart -->
+              <path d="M26 38 C26 34 22 32 22 36 C22 40 30 46 30 46 C30 46 38 40 38 36 C38 32 34 34 34 38 L30 42" fill="white" opacity="0.9"/>
+            </svg>
+          </div>
+        </div>
+        <div class="splash-title">AutiCare</div>
+        <div class="splash-subtitle">Every Child Deserves to Thrive</div>
+        <div class="splash-loader">
+          <div class="splash-loader-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== MAIN APP (hidden during splash) ========== -->
+    <div id="mainApp" style="display:none; flex-direction:column; height:100%;">
+
+      <!-- HEADER -->
+      <div class="app-header" id="appHeader">
+        <div class="app-logo">
+          <div class="logo-icon">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <circle cx="11" cy="8" r="5" fill="white" opacity="0.95"/>
+              <path d="M3 21c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+            </svg>
+          </div>
+          <div>
+            <div class="logo-text">AutiCare</div>
+            <div class="logo-sub" id="headerSub">Home therapy · India</div>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="lang-toggle">
+            <button class="lang-btn active" onclick="setLang('en')" id="btnEN">EN</button>
+            <button class="lang-btn" onclick="setLang('hi')" id="btnHI">हिं</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT AREA -->
+      <div class="content-area">
+
+        <!-- ========== LOGIN SCREEN ========== -->
+        <div class="screen active" id="screen-login">
+          <div class="login-container">
+            <div class="login-hero">
+              <div class="login-hero-icon">🧩</div>
+              <h1 class="login-title" id="loginTitle">Welcome to AutiCare</h1>
+              <p class="login-subtitle" id="loginSubtitle">AI-powered autism assessment & home therapy for every Indian family</p>
+            </div>
+            <div class="login-card">
+              <div class="login-field">
+                <label id="loginEmailLabel">Email</label>
+                <input type="email" id="loginEmail" placeholder="parent@example.com">
+              </div>
+              <div class="login-field">
+                <label id="loginPasswordLabel">Password</label>
+                <input type="password" id="loginPassword" placeholder="••••••••">
+              </div>
+              <button class="btn-primary login-btn" id="btnLogin" onclick="handleLogin()">
+                <span id="loginBtnText">Sign In</span>
+              </button>
+              <div class="login-divider">
+                <span id="loginOrText">or</span>
+              </div>
+              <button class="btn-guest" id="btnGuest" onclick="handleGuest()">
+                <span class="guest-icon">👋</span>
+                <span id="guestBtnText">Continue as Guest</span>
+              </button>
+              <div class="login-footer" id="loginFooter">
+                No account? <strong onclick="handleGuest()" style="cursor:pointer;color:var(--sky-dark)">Start Free →</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== ASSESSMENT SCREEN ========== -->
+        <div class="screen" id="screen-assess">
+          <!-- START VIEW -->
+          <div id="startView" class="start-screen">
+            <div class="start-hero-circle">
+              <svg width="120" height="120" viewBox="0 0 120 120">
+                <defs>
+                  <radialGradient id="heroGrad" cx="50%" cy="50%">
+                    <stop offset="0%" stop-color="#E8F6FF"/>
+                    <stop offset="100%" stop-color="#D0ECFF"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="60" cy="60" r="56" fill="url(#heroGrad)" stroke="white" stroke-width="3"/>
+                <circle cx="60" cy="50" r="22" fill="#FFCFA8"/>
+                <circle cx="52" cy="45" r="4" fill="#3A2A1A"/>
+                <circle cx="68" cy="45" r="4" fill="#3A2A1A"/>
+                <circle cx="53.5" cy="44" r="1.4" fill="white"/>
+                <circle cx="69.5" cy="44" r="1.4" fill="white"/>
+                <path d="M50 56 Q60 66 70 56" stroke="#E87040" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M38 40 Q40 25 60 23 Q80 25 82 40 Q76 30 60 28 Q44 30 38 40Z" fill="#4A2C0A"/>
+                <path d="M40 80 Q42 70 60 70 Q78 70 80 80 L82 100 Q60 106 38 100Z" fill="#FFB940" opacity="0.8"/>
+                <text x="82" y="34" font-size="16">⭐</text>
+                <text x="22" y="42" font-size="12">✨</text>
+              </svg>
+            </div>
+            <h1 class="start-title" id="startTitle">Child Autism Assessment</h1>
+            <p class="start-sub" id="startSub">Answer 21 questions about your child's behavior. Our AI analyzes across 7 clinical domains based on DSM-5 criteria.</p>
+            <div class="start-stats">
+              <div class="stat-pill stat-blue">
+                <div class="stat-icon">🕐</div>
+                <strong id="statQ">21</strong>
+                <span id="statQlbl">Questions</span>
+              </div>
+              <div class="stat-pill stat-peach">
+                <div class="stat-icon">🧠</div>
+                <strong id="statD">7</strong>
+                <span id="statDlbl">Domains</span>
+              </div>
+              <div class="stat-pill stat-green">
+                <div class="stat-icon">⏱️</div>
+                <strong id="statM">8</strong>
+                <span id="statMlbl">Minutes</span>
+              </div>
+            </div>
+            <button class="btn-primary btn-start-assess" id="btnStart" onclick="startAssessment()">Start Assessment →</button>
+          </div>
+
+          <!-- QUESTION VIEW -->
+          <div id="questionView" style="display:none; flex-direction:column; height:100%;">
+            <div class="q-header-bar">
+              <div class="q-header-left">
+                <button class="q-back-btn" id="qBackBtn" onclick="prevQ()">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span class="q-header-title" id="qHeaderTitle">Question 1 of 21</span>
+              </div>
+              <span class="domain-chip" id="domainTag">Age Info</span>
+            </div>
+            <div class="rainbow-progress">
+              <div class="rainbow-fill" id="rainbowFill" style="width:5%"></div>
+              <div class="rainbow-stars" id="rainbowStars"></div>
+            </div>
+            <div class="q-scroll-area">
+              <div id="qCardWrap" class="q-card-wrap"></div>
+              <div id="optionsWrap" class="options-wrap"></div>
+            </div>
+            <div class="q-nav-btns">
+              <button class="btn-secondary" id="btnBack" onclick="prevQ()">← Back</button>
+              <button class="btn-primary" id="btnNext" onclick="nextQ()" disabled>Next →</button>
+            </div>
+          </div>
+
+          <!-- LOADING/ANALYZING SCREEN -->
+          <div id="analyzingView" style="display:none;" class="analyzing-screen">
+            <div class="analyzing-content">
+              <div class="analyzing-brain">
+                <div class="brain-rings">
+                  <div class="ring r1"></div>
+                  <div class="ring r2"></div>
+                  <div class="ring r3"></div>
+                </div>
+                <div class="brain-emoji">🧠</div>
+              </div>
+              <div class="analyzing-floating">
+                <span class="float-icon f1">⭐</span>
+                <span class="float-icon f2">❤️</span>
+                <span class="float-icon f3">🧸</span>
+                <span class="float-icon f4">🎈</span>
+                <span class="float-icon f5">💜</span>
+                <span class="float-icon f6">☁️</span>
+              </div>
+              <h2 class="analyzing-title" id="analyzingTitle">Analyzing Your Child's Profile...</h2>
+              <div class="analyzing-domains" id="analyzingDomains"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== RESULT SCREEN ========== -->
+        <div class="screen" id="screen-result" style="overflow-y:auto">
+          <div id="resultEmpty" class="result-empty">
+            <div class="empty-icon">🌟</div>
+            <div id="resultEmptyText">Complete the assessment first to see your child's personalized AI therapy plan here.</div>
+            <button class="btn-primary" style="max-width:280px" onclick="goToAssessment()" id="btnGoAssess">Go to Assessment →</button>
+          </div>
+          <div id="resultContent" style="display:none"></div>
+        </div>
+
+        <!-- ========== DASHBOARD SCREEN ========== -->
+        <div class="screen" id="screen-dashboard">
+          <!-- Dashboard top bar -->
+          <div class="dash-header">
+            <div class="dash-greeting" id="dashGreeting">Good Morning! 👋</div>
+            <div class="dash-streak" id="dashStreak">🔥 0 day streak</div>
+          </div>
+          <!-- Dashboard sub-tabs -->
+          <div class="dash-tabs" id="dashTabs">
+            <button class="dash-tab active" onclick="switchDashTab('home')" id="dtHome">🏠 Home</button>
+            <button class="dash-tab" onclick="switchDashTab('exercises')" id="dtExercises">🏃 Exercises</button>
+            <button class="dash-tab" onclick="switchDashTab('nutrition')" id="dtNutrition">🥗 Nutrition</button>
+            <button class="dash-tab" onclick="switchDashTab('progress')" id="dtProgress">📊 Progress</button>
+            <button class="dash-tab" onclick="switchDashTab('profile')" id="dtProfile">👤 Profile</button>
+          </div>
+          <!-- Dashboard content -->
+          <div class="dash-content" id="dashContent"></div>
+        </div>
+
+      </div><!-- /content-area -->
+
+      <!-- BOTTOM NAV BAR -->
+      <div class="bottom-nav" id="bottomNav" style="display:none">
+        <button class="nav-item active" onclick="switchTab('assess')" id="nav0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          <span id="nav0lbl">Assess</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('result')" id="nav1">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span id="nav1lbl">Results</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('dashboard')" id="nav2">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span id="nav2lbl">Dashboard</span>
+        </button>
+      </div>
+
+    </div><!-- /mainApp -->
+
+  </div><!-- /app-shell -->
+</div><!-- /mobile-frame -->
+
+<script src="app.js"></script>
+</body>
+</html>
